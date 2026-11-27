@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lessons Along the Way | Becoming Slowly</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.reflection-search {
+    width:100%;
+    padding:16px;
+    border:1px solid #e9b6c7;
+    border-radius:5px;
+    background:white;
+    font-family:Georgia,serif;
+    font-size:16px;
+    color:#49363c;
+}
+
+.filters {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin:25px 0;
+}
+
+.filter {
+    background:#fffaf6;
+    border:1px solid #b69758;
+    color:#49363c;
+    padding:9px 17px;
+    border-radius:25px;
+    font-family:Georgia,serif;
+    cursor:pointer;
+}
+
+.filter.selected {
+    background:#a34f70;
+    color:white;
+}
+
+.reflection {
+    background:white;
+    border:1px solid #e9d2d9;
+    border-radius:5px;
+    padding:35px;
+    margin-bottom:25px;
+    scroll-margin-top:20px;
+}
+
+.tag {
+    display:inline-block;
+    background:#f8e3e9;
+    color:#a34f70;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:12px;
+    margin:4px;
+}
+
+.reflection-body {
+    white-space:pre-wrap;
+    line-height:1.9;
+}
+
+.topic-list {
+    columns:2;
+    padding-left:20px;
+}
+
+@media(max-width:600px) {
+
+    .reflection {
+        padding:22px;
+    }
+
+    .topic-list {
+        columns:1;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="top-banner">
+    A little corner of the internet for Jesus ♡
+</div>
+
+<header>
+
+    <div class="eyebrow">
+        Faith · Life · Becoming
+    </div>
+
+    <a class="brand" href="index.html">
+        becoming slowly.
+    </a>
+
+    <div class="gold-line"></div>
+
+    <p class="subtitle">
+        An anonymous journal of a girl walking with God.
+    </p>
+
+</header>
+
+<nav aria-label="Main navigation">
+
+    <a href="index.html">Home</a>
+    <a href="about.html">My Story</a>
+    <a href="daily-walk.html">The Daily Walk</a>
+    <a href="hot-topics.html">Hot Topics</a>
+    <a href="journal.html">Dear Diary</a>
+    <a href="read-with-me.html">Read With Me</a>
+    <a href="pray-with-me.html">The Secret Place</a>
+    <a href="sunday-teachings.html">Sunday Teachings</a>
+    <a href="testimonies.html">Testimonies</a>
+    <a class="active" href="bible-in-practice.html">Lessons Along the Way</a>
+    <a href="poetry.html">Poetry</a>
+    <a href="salvation.html">Come to Jesus</a>
+
+</nav>
+
+<main>
+
+<section class="hero">
+
+    <div class="eyebrow">
+        Learning · Unlearning · Becoming
+    </div>
+
+    <h1>Lessons along the way.</h1>
+
+    <div class="gold-line"></div>
+
+    <p class="subtitle">
+        Little reflections on what God is teaching me
+        through different seasons of my life.
+    </p>
+
+    <p>
+        Things I'm learning, unlearning
+        and discovering along the way. ♡
+    </p>
+
+</section>
+
+<section>
+
+    <div class="center">
+
+        <div class="eyebrow">
+            A little thought
+        </div>
+
+        <h2>My latest reflection.</h2>
+
+        <div class="gold-line"></div>
+
+    </div>
+
+    <div id="latest-reflection"></div>
+
+</section>
+
+<section>
+
+    <div class="center">
+
+        <div class="eyebrow">
+            Different seasons, different lessons
+        </div>
+
+        <h2>Things I'm learning.</h2>
+
+        <div class="gold-line"></div>
+
+    </div>
+
+    <div id="topic-grid" class="grid"></div>
+
+</section>
+
+<section id="reflection-collection">
+
+    <div class="center">
+
+        <div class="eyebrow">
+            Pages from my journey
+        </div>
+
+        <h2>The reflection collection.</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            A growing collection of thoughts,
+            lessons and little discoveries.
+        </p>
+
+    </div>
+
+    <label for="reflection-search">
+        Search reflections
+    </label>
+
+    <input
+        type="search"
+        id="reflection-search"
+        class="reflection-search"
+        placeholder="Search waiting, surrender, identity..."
+    >
+
+    <div
+        class="filters"
+        id="reflection-filters">
+    </div>
+
+    <p
+        class="small center"
+        id="reflection-count"
+        role="status"
+        aria-live="polite">
+    </p>
+
+    <div id="reflection-library"></div>
+
+</section>
+
+<section>
+
+    <div class="scripture">
+
+        <div class="eyebrow">
+            A little reminder
+        </div>
+
+        <h2>
+            “Yet the inward man is renewed
+            day by day.”
+        </h2>
+
+        <p>2 Corinthians 4:16 — KJV, excerpt</p>
+
+    </div>
+
+</section>
+
+<section class="reading-width">
+
+    <div class="center">
+
+        <div class="eyebrow">
+            Growing together
+        </div>
+
+        <h2>What are you learning?</h2>
+
+        <p>
+            Perhaps you're learning something
+            similar in your own walk with God.
+        </p>
+
+        <p>
+            Take a little moment to reflect
+            on your current season.
+        </p>
+
+        <a class="button" href="journal.html">
+            Dear Diary ♡
+        </a>
+
+        <p class="small">
+            Community reflections and moderated
+            responses are coming soon.
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <h2>becoming slowly.</h2>
+
+    <p>
+        Written anonymously.<br>
+        Written with love.<br>
+        Rooted in Christ.
+    </p>
+
+    <div class="gold-line"></div>
+
+    <p>© 2026 Becoming Slowly</p>
+
+    <a href="index.html">Return home ↑</a>
+
+</footer>
+
+<script>
+
+/*
+REFLECTION TOPICS
+
+New topics and subtopics can be added.
+These are starting themes, not limits.
+*/
+
+const topics = [
+
+    {
+        name: "Waiting",
+        title: "Learning to wait well.",
+        subtopics: [
+            "Patience",
+            "God's timing",
+            "Enjoying the present",
+            "Waiting with hope"
+        ]
+    },
+
+    {
+        name: "Identity",
+        title: "Discovering my worth.",
+        subtopics: [
+            "Self-worth",
+            "Rejection",
+            "Validation",
+            "Identity in Christ"
+        ]
+    },
+
+    {
+        name: "Surrender",
+        title: "Learning to let go.",
+        subtopics: [
+            "Personal desires",
+            "Expectations",
+            "Control",
+            "Letting go of my plans"
+        ]
+    },
+
+    {
+        name: "Contentment",
+        title: "Learning to be content.",
+        subtopics: [
+            "Comparison",
+            "Envy",
+            "Gratitude",
+            "Celebrating others"
+        ]
+    },
+
+    {
+        name: "Trusting God",
+        title: "Faith beyond what I see.",
+        subtopics: [
+            "Uncertainty",
+            "Disappointment",
+            "Unanswered prayers",
+            "Trusting in difficult seasons"
+        ]
+    },
+
+    {
+        name: "Spiritual Growth",
+        title: "Growing in Christ.",
+        subtopics: [
+            "Obedience",
+            "Conviction",
+            "Discipline",
+            "Spiritual maturity"
+        ]
+    },
+
+    {
+        name: "Relationships",
+        title: "Learning about love.",
+        subtopics: [
+            "Companionship",
+            "Vulnerability",
+            "Friendship",
+            "Boundaries"
+        ]
+    },
+
+    {
+        name: "Purpose",
+        title: "Redefining success.",
+        subtopics: [
+            "Career",
+            "Ambition",
+            "Preparation",
+            "Finding purpose"
+        ]
+    },
+
+    {
+        name: "The Heart",
+        title: "Examining my heart.",
+        subtopics: [
+            "Emotions",
+            "Intentions",
+            "Forgiveness",
+            "Receiving correction"
+        ]
+    },
+
+    {
+        name: "God's Faithfulness",
+        title: "Recognising His presence.",
+        subtopics: [
+            "Difficult seasons",
+            "Everyday mercies",
+            "Remembering His goodness",
+            "Finding peace"
+        ]
+    }
+
+];
+
+
+/*
+PUBLISHED REFLECTIONS
+
+Your private journal entries have not
+been automatically published.
+
+Future reflections can contain:
+
+{
+    id: "learning-to-wait-well",
+    title: "Learning to wait well",
+    date: "2026-11-27",
+    updated: "",
+    categories: ["Waiting", "Trusting God"],
+    subtopics: ["Patience", "God's timing"],
+    scripture: "Psalm 27:14",
+    summary: "A short introduction",
+    content: "Your full reflection"
+}
+
+The future private dashboard will
+replace manual editing of this collection.
+*/
+
+const reflections = [];
+
+let selectedCategory = null;
+
+const library =
+    document.getElementById("reflection-library");
+
+const filters =
+    document.getElementById("reflection-filters");
+
+const search =
+    document.getElementById("reflection-search");
+
+const count =
+    document.getElementById("reflection-count");
+
+const latest =
+    document.getElementById("latest-reflection");
+
+
+function element(tag, text, className) {
+
+    const item = document.createElement(tag);
+
+    if (text) item.textContent = text;
+
+    if (className) item.className = className;
+
+    return item;
+
+}
+
+
+function renderTopics() {
+
+    const grid =
+        document.getElementById("topic-grid");
+
+    grid.replaceChildren();
+
+    topics.forEach(function(topic) {
+
+        const card = element("article", "", "card");
+
+        card.appendChild(
+            element("div", topic.name, "eyebrow")
+        );
+
+        card.appendChild(
+            element("h3", topic.title)
+        );
+
+        const list = element("ul", "", "topic-list");
+
+        topic.subtopics.forEach(function(subtopic) {
+
+            list.appendChild(
+                element("li", subtopic)
+            );
+
+        });
+
+        card.appendChild(list);
+
+        const button = element(
+            "button",
+            "Explore reflections →",
+            "button button-outline"
+        );
+
+        button.type = "button";
+
+        button.addEventListener("click", function() {
+
+            selectedCategory = topic.name;
+
+            search.value = "";
+
+            renderFilters();
+
+            renderReflections();
+
+            document
+                .getElementById("reflection-collection")
+                .scrollIntoView({
+                    behavior:"smooth"
+                });
+
+        });
+
+        card.appendChild(button);
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+function getCategories() {
+
+    const categories = new Set(
+        topics.map(topic => topic.name)
+    );
+
+    reflections.forEach(function(reflection) {
+
+        reflection.categories.forEach(function(category) {
+
+            categories.add(category);
+
+        });
+
+    });
+
+    return Array.from(categories).sort();
+
+}
+
+
+function renderFilters() {
+
+    filters.replaceChildren();
+
+    [null, ...getCategories()].forEach(function(category) {
+
+        const button = element(
+            "button",
+            category === null ? "All" : category,
+            "filter"
+        );
+
+        button.type = "button";
+
+        button.setAttribute(
+            "aria-pressed",
+            String(category === selectedCategory)
+        );
+
+        if (category === selectedCategory) {
+
+            button.classList.add("selected");
+
+        }
+
+        button.addEventListener("click", function() {
+
+            selectedCategory = category;
+
+            renderFilters();
+
+            renderReflections();
+
+        });
+
+        filters.appendChild(button);
+
+    });
+
+}
+
+
+function createReflection(reflection, featured) {
+
+    const card = element(
+        "article",
+        "",
+        "reflection"
+    );
+
+    if (!featured) {
+
+        card.id = reflection.id;
+
+    }
+
+    card.appendChild(
+        element(
+            "div",
+            "A lesson along the way",
+            "eyebrow"
+        )
+    );
+
+    card.appendChild(
+        element("h2", reflection.title)
+    );
+
+    if (reflection.date) {
+
+        card.appendChild(
+            element("p", reflection.date, "small")
+        );
+
+    }
+
+    if (reflection.updated) {
+
+        card.appendChild(
+            element(
+                "p",
+                "Updated: " + reflection.updated,
+                "small"
+            )
+        );
+
+    }
+
+    const tags = document.createElement("div");
+
+    [
+        ...reflection.categories,
+        ...(reflection.subtopics || [])
+    ].forEach(function(tag) {
+
+        tags.appendChild(
+            element("span", tag, "tag")
+        );
+
+    });
+
+    card.appendChild(tags);
+
+    if (reflection.scripture) {
+
+        card.appendChild(
+            element(
+                "p",
+                reflection.scripture,
+                "subtitle"
+            )
+        );
+
+    }
+
+    card.appendChild(
+        element("p", reflection.summary)
+    );
+
+    if (reflection.content) {
+
+        const details = document.createElement("details");
+
+        details.appendChild(
+            element("summary", "Continue reading ♡")
+        );
+
+        details.appendChild(
+            element(
+                "div",
+                reflection.content,
+                "reflection-body"
+            )
+        );
+
+        card.appendChild(details);
+
+    }
+
+    const share = element(
+        "button",
+        "Share this reflection ↗",
+        "button button-outline"
+    );
+
+    share.type = "button";
+
+    const status = element("p", "", "small");
+
+    status.setAttribute("role", "status");
+
+    share.addEventListener("click", async function() {
+
+        const url = new URL(window.location.href);
+
+        url.search = "";
+
+        url.hash = reflection.id;
+
+        try {
+
+            if (navigator.share) {
+
+                await navigator.share({
+                    title:reflection.title,
+                    url:url.href
+                });
+
+                return;
+
+            }
+
+        } catch(error) {
+
+            if (error.name === "AbortError") return;
+
+        }
+
+        try {
+
+            await navigator.clipboard.writeText(url.href);
+
+            status.textContent = "Link copied. ♡";
+
+        } catch(error) {
+
+            status.replaceChildren();
+
+            const link = element(
+                "a",
+                "Open reflection link"
+            );
+
+            link.href = url.href;
+
+            status.appendChild(link);
+
+        }
+
+    });
+
+    card.appendChild(share);
+
+    card.appendChild(status);
+
+    return card;
+
+}
+
+
+function renderLatest() {
+
+    latest.replaceChildren();
+
+    const sorted = [...reflections].sort(
+        (a,b) => b.date.localeCompare(a.date)
+    );
+
+    if (sorted.length === 0) {
+
+        const card = element(
+            "div",
+            "",
+            "card center"
+        );
+
+        card.appendChild(
+            element("h3", "Learning to wait well.")
+        );
+
+        card.appendChild(
+            element(
+                "p",
+                "A reflection on patience, waiting and learning to appreciate the present season."
+            )
+        );
+
+        card.appendChild(
+            element(
+                "p",
+                "First reflection coming soon.",
+                "small"
+            )
+        );
+
+        latest.appendChild(card);
+
+        return;
+
+    }
+
+    latest.appendChild(
+        createReflection(sorted[0], true)
+    );
+
+}
+
+
+function renderReflections() {
+
+    const query = search.value.trim().toLowerCase();
+
+    const results = reflections.filter(function(reflection) {
+
+        const text = [
+
+            reflection.title,
+            reflection.summary,
+            reflection.content,
+            reflection.scripture,
+            ...reflection.categories,
+            ...(reflection.subtopics || [])
+
+        ].join(" ").toLowerCase();
+
+        return text.includes(query) && (
+
+            selectedCategory === null ||
+
+            reflection.categories.includes(
+                selectedCategory
+            )
+
+        );
+
+    });
+
+    results.sort(
+        (a,b) => b.date.localeCompare(a.date)
+    );
+
+    library.replaceChildren();
+
+    count.textContent =
+        results.length +
+        (results.length === 1
+            ? " reflection"
+            : " reflections");
+
+    if (results.length === 0) {
+
+        library.appendChild(
+            element(
+                "div",
+                reflections.length === 0
+                    ? "Little reflections will be published here soon. ♡"
+                    : "No reflections found in this selection.",
+                "card center"
+            )
+        );
+
+        return;
+
+    }
+
+    results.forEach(function(reflection) {
+
+        library.appendChild(
+            createReflection(reflection, false)
+        );
+
+    });
+
+}
+
+
+function openReflectionLink() {
+
+    let id;
+
+    try {
+
+        id = decodeURIComponent(
+            window.location.hash.slice(1)
+        );
+
+    } catch(error) {
+
+        return;
+
+    }
+
+    if (!id) return;
+
+    if (!reflections.some(item => item.id === id)) return;
+
+    selectedCategory = null;
+
+    search.value = "";
+
+    renderFilters();
+
+    renderReflections();
+
+    const card = document.getElementById(id);
+
+    if (card) {
+
+        const details = card.querySelector("details");
+
+        if (details) details.open = true;
+
+        card.scrollIntoView({
+            behavior:"smooth"
+        });
+
+    }
+
+}
+
+
+search.addEventListener(
+    "input",
+    renderReflections
+);
+
+renderTopics();
+
+renderFilters();
+
+renderLatest();
+
+renderReflections();
+
+window.addEventListener(
+    "hashchange",
+    openReflectionLink
+);
+
+if (window.location.hash) {
+
+    requestAnimationFrame(openReflectionLink);
+
+}
+
+</script>
+
+</body>
+
+</html>
