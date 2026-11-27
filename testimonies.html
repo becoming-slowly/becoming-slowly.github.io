@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Testimonies | Becoming Slowly</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.testimony-search {
+    width:100%;
+    padding:16px;
+    border:1px solid #e9b6c7;
+    border-radius:5px;
+    background:white;
+    font-family:Georgia,serif;
+    font-size:16px;
+    color:#49363c;
+}
+
+.category-filters {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin:25px 0;
+}
+
+.category-button {
+    background:#fffaf6;
+    border:1px solid #b69758;
+    color:#49363c;
+    padding:9px 17px;
+    border-radius:25px;
+    font-family:Georgia,serif;
+    cursor:pointer;
+}
+
+.category-button.selected {
+    background:#a34f70;
+    color:white;
+    border-color:#a34f70;
+}
+
+.testimony-card {
+    background:white;
+    border:1px solid #e9d2d9;
+    border-radius:5px;
+    padding:30px;
+    margin-bottom:25px;
+    scroll-margin-top:25px;
+}
+
+.testimony-tags {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:15px 0;
+}
+
+.testimony-tag {
+    background:#f8e3e9;
+    color:#a34f70;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.reaction-preview {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+    margin:20px 0;
+}
+
+.reaction-preview span {
+    padding:10px 15px;
+    background:#fffaf6;
+    border:1px solid #e9b6c7;
+    border-radius:25px;
+    font-size:13px;
+}
+
+.testimony-meta {
+    color:#795e69;
+    font-size:13px;
+}
+
+.community-preview {
+    background:#f8e3e9;
+    border:1px solid #b69758;
+    border-radius:5px;
+    padding:25px;
+    margin-top:30px;
+}
+
+.empty-state {
+    text-align:center;
+    padding:40px 20px;
+    background:white;
+    border:1px solid #e9d2d9;
+}
+
+@media(max-width:600px) {
+
+    .testimony-card {
+        padding:22px;
+    }
+
+    .community-preview {
+        padding:18px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="top-banner">
+    A little corner of the internet for Jesus ♡
+</div>
+
+<header>
+
+    <div class="eyebrow">
+        Faith · Life · Becoming
+    </div>
+
+    <a class="brand" href="index.html">
+        becoming slowly.
+    </a>
+
+    <div class="gold-line"></div>
+
+    <p class="subtitle">
+        An anonymous journal of a girl walking with God.
+    </p>
+
+</header>
+
+<nav aria-label="Main navigation">
+
+    <a href="index.html">Home</a>
+    <a href="about.html">My Story</a>
+    <a href="daily-walk.html">The Daily Walk</a>
+    <a href="hot-topics.html">Hot Topics</a>
+    <a href="journal.html">Dear Diary</a>
+    <a href="read-with-me.html">Read With Me</a>
+    <a href="pray-with-me.html">The Secret Place</a>
+    <a href="sunday-teachings.html">Sunday Teachings</a>
+    <a class="active" href="testimonies.html">Testimonies</a>
+    <a href="bible-in-practice.html">Faith in Practice</a>
+    <a href="poetry.html">Poetry</a>
+    <a href="salvation.html">Come to Jesus</a>
+
+</nav>
+
+<main>
+
+<section class="hero">
+
+    <div class="eyebrow">
+        Real stories · A faithful God
+    </div>
+
+    <h1>Testimonies.</h1>
+
+    <div class="gold-line"></div>
+
+    <p class="subtitle">
+        A growing collection of stories
+        about the goodness of God.
+    </p>
+
+    <p>
+        To God be all the glory. ♡
+    </p>
+
+</section>
+
+<section class="reading-width">
+
+    <div class="eyebrow">
+        A collection of His faithfulness
+    </div>
+
+    <h2>Let us remember.</h2>
+
+    <p>
+        This little corner of Becoming Slowly
+        is dedicated to testimonies.
+    </p>
+
+    <p>
+        Not just my own, but also stories
+        that I come across, hear about
+        and have permission to share.
+    </p>
+
+    <p>
+        Stories from different people,
+        different backgrounds and
+        different walks of life.
+    </p>
+
+    <p>
+        Some testimonies might encourage you.
+        Some might remind you of something
+        you've experienced yourself.
+        Others might give you hope
+        in a season of uncertainty.
+    </p>
+
+    <p>
+        Whether the testimony seems big or small,
+        this is a space to remember
+        the goodness of God.
+    </p>
+
+    <p class="signature">
+        With love,<br>
+        A girl becoming slowly. ♡
+    </p>
+
+</section>
+
+<section>
+
+    <div class="scripture">
+
+        <div class="eyebrow">
+            Let the redeemed of the Lord say so
+        </div>
+
+        <h2>
+            “O give thanks unto the LORD,
+            for he is good:
+            for his mercy endureth for ever.”
+        </h2>
+
+        <p>Psalm 107:1 — KJV</p>
+
+    </div>
+
+</section>
+
+<section>
+
+    <div class="center">
+
+        <div class="eyebrow">
+            A story worth remembering
+        </div>
+
+        <h2>Featured testimony.</h2>
+
+        <div class="gold-line"></div>
+
+    </div>
+
+    <div id="featured-testimony"></div>
+
+</section>
+
+<section>
+
+    <div class="center">
+
+        <div class="eyebrow">
+            An ever-growing collection
+        </div>
+
+        <h2>Explore testimonies.</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Search for a testimony or explore
+            the collection by category.
+        </p>
+
+    </div>
+
+    <label for="testimony-search">
+        Search the testimony library
+    </label>
+
+    <input
+        type="search"
+        id="testimony-search"
+        class="testimony-search"
+        placeholder="Search healing, salvation, provision..."
+    >
+
+    <div
+        class="category-filters"
+        id="category-filters"
+        aria-label="Filter testimonies">
+    </div>
+
+    <p
+        class="small center"
+        id="testimony-count"
+        role="status"
+        aria-live="polite">
+    </p>
+
+    <div id="testimony-library"></div>
+
+</section>
+
+<section class="reading-width">
+
+    <div class="community-preview center">
+
+        <div class="eyebrow">
+            Encouraging one another
+        </div>
+
+        <h2>This resonated with me.</h2>
+
+        <p>
+            Sometimes, another person's testimony
+            reminds us of our own experiences.
+        </p>
+
+        <p>
+            Sometimes, we simply want
+            to give glory to God.
+        </p>
+
+        <div class="reaction-preview">
+
+            <span>♡ This encouraged me</span>
+
+            <span>🙏 Glory to God</span>
+
+            <span>🤍 I've experienced something similar</span>
+
+            <span>🌷 This gave me hope</span>
+
+        </div>
+
+        <p class="small">
+            Community reactions are coming soon.
+            These are previews of the planned features.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="reading-width">
+
+    <div class="eyebrow">
+        Your experience matters
+    </div>
+
+    <h2>Have you experienced something similar?</h2>
+
+    <p>
+        Perhaps you've read a testimony
+        that reminded you of something
+        God has done in your own life.
+    </p>
+
+    <p>
+        Perhaps you have something encouraging
+        to share with someone going through
+        a similar experience.
+    </p>
+
+    <p>
+        In the future, you'll be able to share
+        your experiences beneath testimonies,
+        anonymously or using a chosen name.
+    </p>
+
+    <div class="card">
+
+        <h3>A little note about our community.</h3>
+
+        <p>
+            This is intended to be a space
+            for encouragement, kindness
+            and respectful conversations.
+        </p>
+
+        <p>
+            Responses will be reviewed
+            before they are published.
+        </p>
+
+        <p>
+            Please respect the privacy of others
+            and avoid sharing identifying details
+            about someone without their permission.
+        </p>
+
+        <p class="small">
+            Community responses are not yet open.
+        </p>
+
+    </div>
+
+</section>
+
+<section>
+
+    <div class="scripture">
+
+        <div class="eyebrow">
+            Encouraging one another
+        </div>
+
+        <h2>
+            “Wherefore comfort yourselves together,
+            and edify one another,
+            even as also ye do.”
+        </h2>
+
+        <p>1 Thessalonians 5:11 — KJV</p>
+
+    </div>
+
+</section>
+
+<section class="reading-width">
+
+    <div class="prayer-box center">
+
+        <div class="eyebrow">
+            Your story matters too
+        </div>
+
+        <h2>What has God done for you?</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Do you have a testimony
+            that you would love to share?
+        </p>
+
+        <p>
+            Your story might encourage someone
+            who is walking through
+            a similar season.
+        </p>
+
+        <p>
+            A future testimony submission feature
+            will allow you to share your story
+            for review and possible publication
+            with your permission.
+        </p>
+
+        <p class="small">
+            Testimony submissions are coming soon.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="reading-width">
+
+    <div class="center">
+
+        <div class="eyebrow">
+            Even in the waiting
+        </div>
+
+        <h2>Still waiting for your testimony?</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            You don't have to have everything
+            figured out to be welcome here.
+        </p>
+
+        <p>
+            Your current circumstances
+            are not a measurement
+            of God's love for you.
+        </p>
+
+        <p>
+            You are welcome here,
+            even in the middle of your story.
+        </p>
+
+        <a class="button"
+           href="daily-walk.html">
+            Explore The Daily Walk ♡
+        </a>
+
+        <a class="button button-outline"
+           href="journal.html">
+            Reflect in your diary
+        </a>
+
+    </div>
+
+</section>
+
+<section>
+
+    <div class="scripture">
+
+        <h2>
+            “Come and hear, all ye that fear God,
+            and I will declare what he hath done
+            for my soul.”
+        </h2>
+
+        <p>Psalm 66:16 — KJV</p>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <h2>becoming slowly.</h2>
+
+    <p>
+        Written anonymously.<br>
+        Written with love.<br>
+        Rooted in Christ.
+    </p>
+
+    <div class="gold-line"></div>
+
+    <p>© 2026 Becoming Slowly</p>
+
+    <a href="index.html">Return home ↑</a>
+
+</footer>
+
+<script>
+
+/*
+TESTIMONY LIBRARY
+
+Each testimony has its own unique ID.
+
+New categories are automatically created
+from the categories attached to each testimony.
+
+Additional testimonies can be added
+without changing the page layout.
+
+The future admin dashboard will replace
+manual editing of this collection.
+*/
+
+const testimonies = [
+
+    {
+        id: "he-left-the-ninety-nine",
+
+        title: "He left the ninety-nine.",
+
+        subtitle: "And I was that one.",
+
+        storyteller: "A girl becoming slowly",
+
+        date: "",
+
+        categories: [
+            "Salvation",
+            "Encountering Jesus",
+            "Peace",
+            "Spiritual growth"
+        ],
+
+        summary:
+            "The story of how I came to know Jesus, experienced His love and began my journey of walking with Him.",
+
+        story: "",
+
+        sourceName: "Becoming Slowly — My Story",
+
+        sourceUrl: "about.html",
+
+        readMore: "about.html",
+
+        featured: true
+    }
+
+];
+
+let selectedCategory = "All";
+
+const library =
+    document.getElementById("testimony-library");
+
+const search =
+    document.getElementById("testimony-search");
+
+const filters =
+    document.getElementById("category-filters");
+
+const count =
+    document.getElementById("testimony-count");
+
+const featuredContainer =
+    document.getElementById("featured-testimony");
+
+
+function createElement(tag, text, className) {
+
+    const element = document.createElement(tag);
+
+    if (text) {
+        element.textContent = text;
+    }
+
+    if (className) {
+        element.className = className;
+    }
+
+    return element;
+
+}
+
+
+function safeLink(value) {
+
+    try {
+
+        const url = new URL(value, window.location.href);
+
+        if (
+            url.protocol === "https:" ||
+            url.protocol === "http:"
+        ) {
+
+            return url.href;
+
+        }
+
+    } catch (error) {
+
+        return null;
+
+    }
+
+    return null;
+
+}
+
+
+function getCategories() {
+
+    const categories = new Set();
+
+    testimonies.forEach(function (testimony) {
+
+        testimony.categories.forEach(function (category) {
+
+            categories.add(category);
+
+        });
+
+    });
+
+    return [
+        "All",
+        ...Array.from(categories).sort()
+    ];
+
+}
+
+
+function renderCategories() {
+
+    filters.replaceChildren();
+
+    getCategories().forEach(function (category) {
+
+        const button = createElement(
+            "button",
+            category,
+            "category-button"
+        );
+
+        button.type = "button";
+
+        button.setAttribute(
+            "aria-pressed",
+            String(selectedCategory === category)
+        );
+
+        if (selectedCategory === category) {
+
+            button.classList.add("selected");
+
+        }
+
+        button.addEventListener("click", function () {
+
+            selectedCategory = category;
+
+            renderCategories();
+
+            renderTestimonies();
+
+        });
+
+        filters.appendChild(button);
+
+    });
+
+}
+
+
+async function shareTestimony(testimony, status) {
+
+    const url = new URL(window.location.href);
+
+    url.search = "";
+
+    url.hash = testimony.id;
+
+    const shareUrl = url.href;
+
+    if (navigator.share) {
+
+        try {
+
+            await navigator.share({
+
+                title: testimony.title,
+
+                text: "A testimony from Becoming Slowly ♡",
+
+                url: shareUrl
+
+            });
+
+            status.textContent = "Thank you for sharing. ♡";
+
+            return;
+
+        } catch (error) {
+
+            if (error.name === "AbortError") {
+
+                return;
+
+            }
+
+        }
+
+    }
+
+    if (navigator.clipboard) {
+
+        try {
+
+            await navigator.clipboard.writeText(shareUrl);
+
+            status.textContent =
+                "Testimony link copied. ♡";
+
+            return;
+
+        } catch (error) {
+
+            // Display the link if copying fails.
+
+        }
+
+    }
+
+    status.replaceChildren();
+
+    const link = createElement(
+        "a",
+        "Open testimony link"
+    );
+
+    link.href = shareUrl;
+
+    status.appendChild(link);
+
+}
+
+
+function createTestimonyCard(testimony, featured) {
+
+    const card = createElement(
+        "article",
+        "",
+        "testimony-card"
+    );
+
+    if (!featured) {
+
+        card.id = testimony.id;
+
+    }
+
+    const label = createElement(
+        "div",
+        featured ? "Featured testimony" : "Testimony",
+        "eyebrow"
+    );
+
+    card.appendChild(label);
+
+    card.appendChild(
+        createElement("h2", testimony.title)
+    );
+
+    if (testimony.subtitle) {
+
+        card.appendChild(
+            createElement(
+                "p",
+                testimony.subtitle,
+                "subtitle"
+            )
+        );
+
+    }
+
+    const meta = [
+        testimony.storyteller,
+        testimony.date
+    ].filter(Boolean).join(" · ");
+
+    if (meta) {
+
+        card.appendChild(
+            createElement(
+                "p",
+                meta,
+                "testimony-meta"
+            )
+        );
+
+    }
+
+    const tags = createElement(
+        "div",
+        "",
+        "testimony-tags"
+    );
+
+    testimony.categories.forEach(function (category) {
+
+        tags.appendChild(
+            createElement(
+                "span",
+                category,
+                "testimony-tag"
+            )
+        );
+
+    });
+
+    card.appendChild(tags);
+
+    card.appendChild(
+        createElement("p", testimony.summary)
+    );
+
+    if (testimony.story) {
+
+        const details = document.createElement("details");
+
+        details.appendChild(
+            createElement(
+                "summary",
+                "Read the full testimony"
+            )
+        );
+
+        testimony.story
+        .split(/\n\s*\n/)
+        .forEach(function (paragraph) {
+
+            details.appendChild(
+                createElement("p", paragraph)
+            );
+
+        });
+
+        card.appendChild(details);
+
+    }
+
+    if (testimony.readMore) {
+
+        const url = safeLink(testimony.readMore);
+
+        if (url) {
+
+            const link = createElement(
+                "a",
+                "Read the full testimony ♡",
+                "button"
+            );
+
+            link.href = url;
+
+            card.appendChild(link);
+
+        }
+
+    }
+
+    if (testimony.sourceName) {
+
+        const source = createElement(
+            "p",
+            "",
+            "small"
+        );
+
+        source.append(
+            document.createTextNode("Source: ")
+        );
+
+        const url = safeLink(testimony.sourceUrl);
+
+        if (url) {
+
+            const link = createElement(
+                "a",
+                testimony.sourceName
+            );
+
+            link.href = url;
+
+            source.appendChild(link);
+
+        } else {
+
+            source.append(
+                document.createTextNode(
+                    testimony.sourceName
+                )
+            );
+
+        }
+
+        card.appendChild(source);
+
+    }
+
+    const shareButton = createElement(
+        "button",
+        "Share this testimony ↗",
+        "button button-outline"
+    );
+
+    shareButton.type = "button";
+
+    const shareStatus = createElement(
+        "p",
+        "",
+        "small"
+    );
+
+    shareStatus.setAttribute("role", "status");
+
+    shareButton.addEventListener("click", function () {
+
+        shareTestimony(testimony, shareStatus);
+
+    });
+
+    card.appendChild(shareButton);
+
+    card.appendChild(shareStatus);
+
+    if (!featured) {
+
+        const community = createElement(
+            "div",
+            "",
+            "community-preview"
+        );
+
+        community.appendChild(
+            createElement(
+                "h3",
+                "Has this resonated with you?"
+            )
+        );
+
+        community.appendChild(
+            createElement(
+                "p",
+                "A future space to share encouragement and similar experiences."
+            )
+        );
+
+        community.appendChild(
+            createElement(
+                "p",
+                "Reactions and moderated responses are coming soon.",
+                "small"
+            )
+        );
+
+        card.appendChild(community);
+
+    }
+
+    return card;
+
+}
+
+
+function renderFeatured() {
+
+    featuredContainer.replaceChildren();
+
+    const featured = testimonies.find(function (testimony) {
+
+        return testimony.featured;
+
+    });
+
+    if (featured) {
+
+        featuredContainer.appendChild(
+            createTestimonyCard(featured, true)
+        );
+
+    } else {
+
+        featuredContainer.appendChild(
+            createElement(
+                "p",
+                "A featured testimony will appear here soon.",
+                "center"
+            )
+        );
+
+    }
+
+}
+
+
+function renderTestimonies() {
+
+    const query = search.value.trim().toLowerCase();
+
+    const filtered = testimonies.filter(function (testimony) {
+
+        const searchableText = [
+
+            testimony.title,
+            testimony.subtitle,
+            testimony.summary,
+            testimony.story,
+            testimony.storyteller,
+            testimony.sourceName,
+            ...testimony.categories
+
+        ].join(" ").toLowerCase();
+
+        const matchesSearch =
+            searchableText.includes(query);
+
+        const matchesCategory =
+            selectedCategory === "All" ||
+            testimony.categories.includes(selectedCategory);
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+    filtered.sort(function (a, b) {
+
+        return (b.date || "").localeCompare(a.date || "");
+
+    });
+
+    library.replaceChildren();
+
+    count.textContent =
+        filtered.length +
+        (filtered.length === 1
+            ? " testimony"
+            : " testimonies");
+
+    if (filtered.length === 0) {
+
+        library.appendChild(
+            createElement(
+                "div",
+                "No testimonies match your search. Try another word or category. ♡",
+                "empty-state"
+            )
+        );
+
+        return;
+
+    }
+
+    filtered.forEach(function (testimony) {
+
+        library.appendChild(
+            createTestimonyCard(testimony, false)
+        );
+
+    });
+
+}
+
+
+search.addEventListener(
+    "input",
+    renderTestimonies
+);
+
+
+function openLinkedTestimony() {
+
+    let id;
+
+    try {
+
+        id = decodeURIComponent(
+            window.location.hash.slice(1)
+        );
+
+    } catch (error) {
+
+        return;
+
+    }
+
+    if (!id) return;
+
+    selectedCategory = "All";
+
+    search.value = "";
+
+    renderCategories();
+
+    renderTestimonies();
+
+    const card = document.getElementById(id);
+
+    if (card) {
+
+        const details = card.querySelector("details");
+
+        if (details) {
+
+            details.open = true;
+
+        }
+
+        card.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }
+
+}
+
+
+renderCategories();
+
+renderFeatured();
+
+renderTestimonies();
+
+window.addEventListener(
+    "hashchange",
+    openLinkedTestimony
+);
+
+if (window.location.hash) {
+
+    requestAnimationFrame(openLinkedTestimony);
+
+}
+
+</script>
+
+</body>
+
+</html>
