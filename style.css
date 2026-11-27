@@ -1,0 +1,301 @@
+:root {
+    --cream: #fffaf6;
+    --blush: #f8e3e9;
+    --pink: #e9b6c7;
+    --rose: #a34f70;
+    --gold: #b69758;
+    --brown: #49363c;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--brown);
+    font-family: Georgia, serif;
+    line-height: 1.8;
+}
+
+h1, h2, h3 {
+    font-weight: normal;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 85px);
+    letter-spacing: -2px;
+}
+
+h2 {
+    font-size: clamp(28px, 5vw, 42px);
+}
+
+h3 {
+    font-size: 25px;
+}
+
+p {
+    font-size: 17px;
+}
+
+a {
+    color: var(--rose);
+}
+
+.top-banner {
+    background: var(--rose);
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+header {
+    background: var(--blush);
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.brand {
+    font-size: clamp(38px, 7vw, 70px);
+    letter-spacing: -2px;
+    text-decoration: none;
+    color: var(--brown);
+}
+
+.subtitle {
+    font-style: italic;
+    color: var(--rose);
+}
+
+.eyebrow {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose);
+}
+
+.gold-line {
+    width: 65px;
+    height: 2px;
+    background: var(--gold);
+    margin: 25px auto;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 22px;
+    padding: 20px;
+    background: var(--white);
+    border-bottom: 1px solid var(--gold);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--brown);
+    font-size: 14px;
+    padding: 5px;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--rose);
+    border-bottom: 1px solid var(--gold);
+}
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 30px 24px;
+}
+
+section {
+    padding: 45px 0;
+}
+
+.reading-width {
+    max-width: 750px;
+    margin: auto;
+}
+
+.center {
+    text-align: center;
+}
+
+.hero {
+    padding: 60px 25px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        var(--cream),
+        var(--blush)
+    );
+    border: 1px solid var(--gold);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 270px), 1fr)
+    );
+    gap: 25px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid #e9d2d9;
+    padding: 30px;
+    border-radius: 5px;
+    transition: transform 0.2s;
+}
+
+.card:nth-child(even) {
+    background: var(--blush);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card p {
+    font-size: 15px;
+}
+
+.button {
+    display: inline-block;
+    background: var(--rose);
+    color: white;
+    padding: 12px 24px;
+    border: 1px solid var(--rose);
+    border-radius: 3px;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.button:hover {
+    background: #843c59;
+}
+
+.button-outline {
+    background: transparent;
+    color: var(--brown);
+    border: 1px solid var(--gold);
+}
+
+.button-outline:hover {
+    background: var(--blush);
+}
+
+.scripture {
+    background: var(--blush);
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding: 40px 25px;
+    text-align: center;
+    font-style: italic;
+}
+
+.signature {
+    color: var(--rose);
+    font-style: italic;
+    margin-top: 30px;
+}
+
+details {
+    border-bottom: 1px solid #dec5cc;
+    padding: 20px 0;
+}
+
+summary {
+    cursor: pointer;
+    color: var(--rose);
+    font-size: 19px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 250px;
+    padding: 20px;
+    border: 1px solid var(--pink);
+    border-radius: 4px;
+    background: var(--white);
+    color: var(--brown);
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+    resize: vertical;
+}
+
+.journal-box,
+.prayer-box {
+    background: var(--blush);
+    border: 1px solid var(--gold);
+    padding: 30px;
+    border-radius: 4px;
+}
+
+.small {
+    font-size: 12px;
+    color: #795e69;
+}
+
+footer {
+    background: var(--blush);
+    border-top: 1px solid var(--gold);
+    text-align: center;
+    padding: 45px 20px;
+}
+
+footer p {
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 40px 18px;
+    }
+
+    main {
+        padding: 18px;
+    }
+
+    nav {
+        gap: 8px 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    section {
+        padding: 30px 0;
+    }
+
+    .card,
+    .journal-box,
+    .prayer-box {
+        padding: 22px;
+    }
+
+    .hero {
+        padding: 40px 20px;
+    }
+}
