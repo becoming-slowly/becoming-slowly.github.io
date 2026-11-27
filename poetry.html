@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Poetry & Writings | Becoming Slowly</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.poetry-hero {
+    background:linear-gradient(
+        135deg,
+        #fffaf6,
+        #f8e3e9,
+        #fffaf6
+    );
+    padding:80px 25px;
+    border:1px solid #b69758;
+    text-align:center;
+}
+
+.poetry-search {
+    width:100%;
+    padding:16px;
+    border:1px solid #e9b6c7;
+    border-radius:5px;
+    background:white;
+    font-family:Georgia,serif;
+    font-size:16px;
+    color:#49363c;
+}
+
+.poetry-filters {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin:25px 0;
+}
+
+.poetry-filter {
+    background:#fffaf6;
+    border:1px solid #b69758;
+    color:#49363c;
+    border-radius:25px;
+    padding:9px 17px;
+    font-family:Georgia,serif;
+    cursor:pointer;
+}
+
+.poetry-filter.selected {
+    background:#a34f70;
+    color:white;
+}
+
+.poem-card {
+    background:#ffffff;
+    border:1px solid #e9d2d9;
+    padding:45px;
+    margin-bottom:30px;
+    border-radius:5px;
+    scroll-margin-top:25px;
+}
+
+.poem-content {
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    font-size:18px;
+    line-height:2;
+    padding:25px 0;
+}
+
+.poem-tag {
+    display:inline-block;
+    background:#f8e3e9;
+    color:#a34f70;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:12px;
+    margin:4px;
+}
+
+.poetry-decoration {
+    color:#b69758;
+    font-size:28px;
+    text-align:center;
+    margin:20px 0;
+}
+
+@media(max-width:600px) {
+
+    .poem-card {
+        padding:25px;
+    }
+
+    .poem-content {
+        font-size:17px;
+    }
+
+    .poetry-hero {
+        padding:50px 20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="top-banner">
+    A little corner of the internet for Jesus ♡
+</div>
+
+<header>
+
+    <div class="eyebrow">
+        Faith · Life · Becoming
+    </div>
+
+    <a class="brand" href="index.html">
+        becoming slowly.
+    </a>
+
+    <div class="gold-line"></div>
+
+    <p class="subtitle">
+        An anonymous journal of a girl walking with God.
+    </p>
+
+</header>
+
+<nav aria-label="Main navigation">
+
+    <a href="index.html">Home</a>
+    <a href="about.html">My Story</a>
+    <a href="daily-walk.html">The Daily Walk</a>
+    <a href="hot-topics.html">Hot Topics</a>
+    <a href="journal.html">Dear Diary</a>
+    <a href="read-with-me.html">Read With Me</a>
+    <a href="pray-with-me.html">The Secret Place</a>
+    <a href="sunday-teachings.html">Sunday Teachings</a>
+    <a href="testimonies.html">Testimonies</a>
+    <a href="bible-in-practice.html">Lessons Along the Way</a>
+    <a class="active" href="poetry.html">Poetry</a>
+    <a href="salvation.html">Come to Jesus</a>
+
+</nav>
+
+<main>
+
+<section class="poetry-hero">
+
+    <div class="eyebrow">
+        Words from the heart
+    </div>
+
+    <div class="poetry-decoration">✧</div>
+
+    <h1>Poetry & writings.</h1>
+
+    <div class="gold-line"></div>
+
+    <p class="subtitle">
+        A little collection of words,
+        thoughts and expressions of faith.
+    </p>
+
+    <p>
+        Written with love. ♡
+    </p>
+
+</section>
+
+<section class="reading-width center">
+
+    <p>
+        A space for poetry, letters,
+        creative writings and the thoughts
+        that find their way onto paper.
+    </p>
+
+    <div class="poetry-decoration">
+        ✧ ♡ ✧
+    </div>
+
+</section>
+
+<section>
+
+    <div class="center">
+
+        <div class="eyebrow">
+            Fresh from the pages
+        </div>
+
+        <h2>My latest writing.</h2>
+
+        <div class="gold-line"></div>
+
+    </div>
+
+    <div id="latest-writing"></div>
+
+</section>
+
+<section>
+
+    <div class="center">
+
+        <div class="eyebrow">
+            Different forms of expression
+        </div>
+
+        <h2>Between the lines.</h2>
+
+        <div class="gold-line"></div>
+
+    </div>
+
+    <div class="grid" id="writing-types"></div>
+
+</section>
+
+<section id="writing-collection">
+
+    <div class="center">
+
+        <div class="eyebrow">
+            An ever-growing collection
+        </div>
+
+        <h2>The written collection.</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Explore the words,
+            the feelings and the stories
+            behind them.
+        </p>
+
+    </div>
+
+    <label for="poetry-search">
+        Search the collection
+    </label>
+
+    <input
+        type="search"
+        id="poetry-search"
+        class="poetry-search"
+        placeholder="Search love, faith, waiting, hope..."
+    >
+
+    <div
+        class="poetry-filters"
+        id="poetry-filters"
+        aria-label="Filter writings">
+    </div>
+
+    <p
+        id="poetry-count"
+        class="small center"
+        role="status"
+        aria-live="polite">
+    </p>
+
+    <div id="poetry-library"></div>
+
+</section>
+
+<section>
+
+    <div class="scripture">
+
+        <div class="eyebrow">
+            Words of my heart
+        </div>
+
+        <h2>
+            “Let the words of my mouth,
+            and the meditation of my heart,
+            be acceptable in thy sight,
+            O LORD, my strength,
+            and my redeemer.”
+        </h2>
+
+        <p>Psalm 19:14 — KJV</p>
+
+    </div>
+
+</section>
+
+<section class="reading-width">
+
+    <div class="center">
+
+        <div class="eyebrow">
+            Perhaps these words found you
+        </div>
+
+        <h2>Did something resonate with you?</h2>
+
+        <p>
+            Perhaps a piece of writing
+            reminded you of your own experiences
+            or expressed something
+            you've struggled to put into words.
+        </p>
+
+        <p>
+            You are welcome to take
+            a moment to write something
+            of your own.
+        </p>
+
+        <a class="button" href="journal.html">
+            Put your thoughts into words ♡
+        </a>
+
+        <p class="small">
+            Community responses and reactions
+            are coming soon.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="reading-width center">
+
+    <div class="poetry-decoration">✧</div>
+
+    <p class="signature">
+        With love,<br>
+        A girl becoming slowly. ♡
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+
+    <h2>becoming slowly.</h2>
+
+    <p>
+        Written anonymously.<br>
+        Written with love.<br>
+        Rooted in Christ.
+    </p>
+
+    <div class="gold-line"></div>
+
+    <p>© 2026 Becoming Slowly</p>
+
+    <a href="index.html">Return home ↑</a>
+
+</footer>
+
+<script>
+
+/*
+CREATIVE WRITING COLLECTION
+
+These are introductory writing formats.
+More formats can be added at any time.
+*/
+
+const writingTypes = [
+
+    {
+        name: "Poetry",
+        description:
+            "Thoughts and emotions expressed through poetry."
+    },
+
+    {
+        name: "Letters to God",
+        description:
+            "Personal letters, prayers and conversations with God."
+    },
+
+    {
+        name: "Spoken Word",
+        description:
+            "Words written to be spoken, heard and felt."
+    },
+
+    {
+        name: "Creative Writings",
+        description:
+            "Short pieces, stories and creative expressions."
+    },
+
+    {
+        name: "Unfinished Thoughts",
+        description:
+            "Little fragments of thoughts that are still developing."
+    },
+
+    {
+        name: "Words of Worship",
+        description:
+            "Creative expressions of gratitude, love and worship."
+    }
+
+];
+
+
+/*
+PUBLISHED WRITINGS
+
+No poems have been invented or published
+on behalf of the author.
+
+Future writing structure:
+
+{
+    id: "unique-writing-title",
+    title: "Writing title",
+    date: "2026-11-27",
+    updated: "",
+    type: "Poetry",
+    categories: ["Faith", "Waiting"],
+    introduction: "Optional introduction",
+    content: "Your original writing",
+    authorsNote: "Optional note about the piece",
+    scripture: "Optional scripture reference"
+}
+
+Line breaks in poems are preserved.
+
+The future private dashboard will
+replace manual editing of this collection.
+*/
+
+const writings = [];
+
+let selectedFilter = null;
+
+const search =
+    document.getElementById("poetry-search");
+
+const filters =
+    document.getElementById("poetry-filters");
+
+const library =
+    document.getElementById("poetry-library");
+
+const count =
+    document.getElementById("poetry-count");
+
+const latest =
+    document.getElementById("latest-writing");
+
+
+function makeElement(tag, text, className) {
+
+    const item = document.createElement(tag);
+
+    if (text) item.textContent = text;
+
+    if (className) item.className = className;
+
+    return item;
+
+}
+
+
+function getTags(writing) {
+
+    return [
+        ...new Set([
+            writing.type,
+            ...(writing.categories || [])
+        ].filter(Boolean))
+    ];
+
+}
+
+
+function renderWritingTypes() {
+
+    const grid =
+        document.getElementById("writing-types");
+
+    grid.replaceChildren();
+
+    const types = new Map(
+        writingTypes.map(type => [type.name, type])
+    );
+
+    writings.forEach(function(writing) {
+
+        if (writing.type && !types.has(writing.type)) {
+
+            types.set(writing.type, {
+                name:writing.type,
+                description:"Explore this collection of writings."
+            });
+
+        }
+
+    });
+
+    types.forEach(function(type) {
+
+        const card = makeElement(
+            "article",
+            "",
+            "card"
+        );
+
+        card.appendChild(
+            makeElement(
+                "div",
+                "Creative expression",
+                "eyebrow"
+            )
+        );
+
+        card.appendChild(
+            makeElement("h3", type.name)
+        );
+
+        card.appendChild(
+            makeElement("p", type.description)
+        );
+
+        const button = makeElement(
+            "button",
+            "Explore collection →",
+            "button button-outline"
+        );
+
+        button.type = "button";
+
+        button.addEventListener("click", function() {
+
+            selectedFilter = type.name;
+
+            search.value = "";
+
+            renderFilters();
+
+            renderLibrary();
+
+            document
+                .getElementById("writing-collection")
+                .scrollIntoView({
+                    behavior:"smooth"
+                });
+
+        });
+
+        card.appendChild(button);
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+function getCategories() {
+
+    const categories = new Set(
+        writingTypes.map(type => type.name)
+    );
+
+    writings.forEach(function(writing) {
+
+        getTags(writing).forEach(function(tag) {
+
+            categories.add(tag);
+
+        });
+
+    });
+
+    return Array.from(categories).sort();
+
+}
+
+
+function renderFilters() {
+
+    filters.replaceChildren();
+
+    [null, ...getCategories()].forEach(function(category) {
+
+        const button = makeElement(
+            "button",
+            category === null ? "All" : category,
+            "poetry-filter"
+        );
+
+        button.type = "button";
+
+        button.setAttribute(
+            "aria-pressed",
+            String(category === selectedFilter)
+        );
+
+        if (category === selectedFilter) {
+
+            button.classList.add("selected");
+
+        }
+
+        button.addEventListener("click", function() {
+
+            selectedFilter = category;
+
+            renderFilters();
+
+            renderLibrary();
+
+        });
+
+        filters.appendChild(button);
+
+    });
+
+}
+
+
+function createWriting(writing, featured) {
+
+    const card = makeElement(
+        "article",
+        "",
+        "poem-card"
+    );
+
+    if (!featured) {
+
+        card.id = writing.id;
+
+    }
+
+    card.appendChild(
+        makeElement(
+            "div",
+            writing.type || "Creative writing",
+            "eyebrow"
+        )
+    );
+
+    card.appendChild(
+        makeElement("h2", writing.title)
+    );
+
+    if (writing.date) {
+
+        card.appendChild(
+            makeElement("p", writing.date, "small")
+        );
+
+    }
+
+    if (writing.updated) {
+
+        card.appendChild(
+            makeElement(
+                "p",
+                "Updated: " + writing.updated,
+                "small"
+            )
+        );
+
+    }
+
+    const tags = document.createElement("div");
+
+    getTags(writing).forEach(function(tag) {
+
+        tags.appendChild(
+            makeElement("span", tag, "poem-tag")
+        );
+
+    });
+
+    card.appendChild(tags);
+
+    if (writing.introduction) {
+
+        card.appendChild(
+            makeElement(
+                "p",
+                writing.introduction,
+                "subtitle"
+            )
+        );
+
+    }
+
+    card.appendChild(
+        makeElement(
+            "div",
+            "✧",
+            "poetry-decoration"
+        )
+    );
+
+    const details = document.createElement("details");
+
+    details.open = featured;
+
+    details.appendChild(
+        makeElement(
+            "summary",
+            "Read this piece ♡"
+        )
+    );
+
+    details.appendChild(
+        makeElement(
+            "div",
+            writing.content,
+            "poem-content"
+        )
+    );
+
+    if (writing.scripture) {
+
+        details.appendChild(
+            makeElement(
+                "p",
+                writing.scripture,
+                "subtitle"
+            )
+        );
+
+    }
+
+    if (writing.authorsNote) {
+
+        details.appendChild(
+            makeElement(
+                "h3",
+                "A little note behind the words."
+            )
+        );
+
+        details.appendChild(
+            makeElement(
+                "p",
+                writing.authorsNote
+            )
+        );
+
+    }
+
+    details.appendChild(
+        makeElement(
+            "p",
+            "— A girl becoming slowly. ♡",
+            "signature"
+        )
+    );
+
+    card.appendChild(details);
+
+    const share = makeElement(
+        "button",
+        "Share this piece ↗",
+        "button button-outline"
+    );
+
+    share.type = "button";
+
+    const status = makeElement("p", "", "small");
+
+    status.setAttribute("role", "status");
+
+    share.addEventListener("click", async function() {
+
+        const url = new URL(window.location.href);
+
+        url.search = "";
+
+        url.hash = writing.id;
+
+        try {
+
+            if (navigator.share) {
+
+                await navigator.share({
+                    title:writing.title,
+                    url:url.href
+                });
+
+                return;
+
+            }
+
+        } catch(error) {
+
+            if (error.name === "AbortError") return;
+
+        }
+
+        try {
+
+            await navigator.clipboard.writeText(url.href);
+
+            status.textContent = "Link copied. ♡";
+
+        } catch(error) {
+
+            status.replaceChildren();
+
+            const link = makeElement(
+                "a",
+                "Open writing link"
+            );
+
+            link.href = url.href;
+
+            status.appendChild(link);
+
+        }
+
+    });
+
+    card.appendChild(share);
+
+    card.appendChild(status);
+
+    return card;
+
+}
+
+
+function sortWritings(items) {
+
+    return [...items].sort(function(a,b) {
+
+        return (b.date || "")
+            .localeCompare(a.date || "");
+
+    });
+
+}
+
+
+function renderLatest() {
+
+    latest.replaceChildren();
+
+    const sorted = sortWritings(writings);
+
+    if (sorted.length === 0) {
+
+        const card = makeElement(
+            "div",
+            "",
+            "poem-card center"
+        );
+
+        card.appendChild(
+            makeElement(
+                "div",
+                "✧",
+                "poetry-decoration"
+            )
+        );
+
+        card.appendChild(
+            makeElement(
+                "h3",
+                "The first page."
+            )
+        );
+
+        card.appendChild(
+            makeElement(
+                "p",
+                "My first creative writing will appear here soon.",
+                "subtitle"
+            )
+        );
+
+        latest.appendChild(card);
+
+        return;
+
+    }
+
+    latest.appendChild(
+        createWriting(sorted[0], true)
+    );
+
+}
+
+
+function renderLibrary() {
+
+    const query =
+        search.value.trim().toLowerCase();
+
+    const results = writings.filter(function(writing) {
+
+        const text = [
+
+            writing.title,
+            writing.type,
+            writing.introduction,
+            writing.content,
+            writing.authorsNote,
+            writing.scripture,
+            ...getTags(writing)
+
+        ].join(" ").toLowerCase();
+
+        return text.includes(query) && (
+
+            selectedFilter === null ||
+
+            getTags(writing).includes(selectedFilter)
+
+        );
+
+    });
+
+    library.replaceChildren();
+
+    count.textContent =
+        results.length +
+        (results.length === 1
+            ? " piece"
+            : " pieces");
+
+    if (results.length === 0) {
+
+        library.appendChild(
+            makeElement(
+                "div",
+                writings.length === 0
+                    ? "A little collection of writings is growing here. ♡"
+                    : "No writings match this selection.",
+                "card center"
+            )
+        );
+
+        return;
+
+    }
+
+    sortWritings(results).forEach(function(writing) {
+
+        library.appendChild(
+            createWriting(writing, false)
+        );
+
+    });
+
+}
+
+
+function openWritingLink() {
+
+    let id;
+
+    try {
+
+        id = decodeURIComponent(
+            window.location.hash.slice(1)
+        );
+
+    } catch(error) {
+
+        return;
+
+    }
+
+    if (!id) return;
+
+    if (!writings.some(item => item.id === id)) return;
+
+    selectedFilter = null;
+
+    search.value = "";
+
+    renderFilters();
+
+    renderLibrary();
+
+    const card = document.getElementById(id);
+
+    if (card) {
+
+        const details = card.querySelector("details");
+
+        if (details) details.open = true;
+
+        card.scrollIntoView({
+            behavior:"smooth"
+        });
+
+    }
+
+}
+
+
+search.addEventListener(
+    "input",
+    renderLibrary
+);
+
+renderWritingTypes();
+
+renderFilters();
+
+renderLatest();
+
+renderLibrary();
+
+window.addEventListener(
+    "hashchange",
+    openWritingLink
+);
+
+if (window.location.hash) {
+
+    requestAnimationFrame(openWritingLink);
+
+}
+
+</script>
+
+</body>
+
+</html>
