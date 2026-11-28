@@ -29,6 +29,17 @@ content:
                 - Salvation
                 - Sunday Teachings
                 - Testimonies
+          - name: topic
+            label: Daily Walk topic (optional)
+            type: select
+            options:
+              values:
+                - Waiting Seasons
+                - Identity
+                - Surrender
+                - Healing and Growth
+                - Relationships
+                - Everyday Life
           - name: body
             label: Your writing
             type: text
