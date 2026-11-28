@@ -632,61 +632,138 @@
 </footer>
 <script>
 (async function loadHotTopics() {
-    const featuredHeading = [...document.querySelectorAll("main h2")]
-        .find(heading => heading.textContent.trim() === "Featured discussion.");
-    const featuredSection = featuredHeading?.closest("section");
+    const headings = [...document.querySelectorAll("main h2")];
+    const featuredSection = headings
+        .find(heading => heading.textContent.trim() === "Featured discussion.")
+        ?.closest("section");
+    const topicsSection = headings
+        .find(heading => heading.textContent.trim() === "Let's get into it.")
+        ?.closest("section");
     const featuredCard = featuredSection?.querySelector("article.card");
+    const grid = topicsSection?.querySelector(".grid");
 
-    if (!featuredCard) return;
+    if (!featuredCard || !grid) return;
 
-    function makeDiscussion(post, featured) {
-        const card = document.createElement(featured ? "article" : "details");
-        card.className = "card";
+    const topicKey = name => (name || "").trim().toLowerCase();
 
-        const title = document.createElement(featured ? "h3" : "summary");
-        title.textContent = post.title;
-
-        const body = document.createElement("p");
-        body.textContent = post.body;
-        body.style.whiteSpace = "pre-wrap";
-        body.style.overflowWrap = "anywhere";
-
-        card.append(title, body);
-        return card;
+    async function readJson(path, allowMissing = false) {
+        const response = await fetch(path, { cache: "no-cache" });
+        if (allowMissing && response.status === 404) return {};
+        if (!response.ok) throw new Error(`Could not load ${path}`);
+        return response.json();
     }
 
     try {
-        const response = await fetch("./content/writing.json", {
-            cache: "no-cache"
-        });
-        if (!response.ok) throw new Error("Could not load discussions");
+        const [writing, topicSettings] = await Promise.all([
+            readJson("./content/writing.json"),
+            readJson("./content/hot-topics-categories.json", true)
+        ]);
 
-        const writing = await response.json();
+        const cards = new Map();
+        for (const card of grid.querySelectorAll("article.card")) {
+            const label = card.querySelector(".eyebrow");
+            const name = label?.textContent.trim().replace(/^\d+\s*·\s*/, "");
+            if (name) cards.set(topicKey(name), card);
+        }
+
+        for (const topic of topicSettings.categories || []) {
+            const name = topic?.title?.trim();
+            if (!name) continue;
+
+            const key = topicKey(name);
+            let card = cards.get(key);
+
+            if (!card) {
+                card = document.createElement("article");
+                card.className = "card";
+                const title = document.createElement("h3");
+                title.textContent = name;
+                const placeholder = document.createElement("p");
+                placeholder.className = "small";
+                placeholder.textContent = "Discussions coming soon.";
+                card.append(title, placeholder);
+                grid.append(card);
+                cards.set(key, card);
+            }
+
+            if (topic.introduction?.trim()) {
+                const placeholder = card.querySelector("p.small");
+                const intro = card.querySelector("p:not(.small)") ||
+                    document.createElement("p");
+                intro.textContent = topic.introduction;
+                if (!intro.parentElement) card.insertBefore(intro, placeholder);
+            }
+        }
+
         const posts = (writing.entries || []).filter(post =>
             post?.section === "Hot Topics" &&
             post.title?.trim() &&
             post.body?.trim()
         ).reverse();
 
-        if (posts.length === 0) return;
+        if (!posts.length) return;
 
-        const [featured, ...previous] = posts;
-        featuredCard.replaceWith(makeDiscussion(featured, true));
+        const reader = document.createElement("section");
+        reader.className = "reading-width";
+        reader.hidden = true;
 
-        if (previous.length === 0) return;
+        const readerTitle = document.createElement("h2");
+        readerTitle.tabIndex = -1;
+        const readerBody = document.createElement("p");
+        readerBody.style.whiteSpace = "pre-wrap";
+        readerBody.style.overflowWrap = "anywhere";
+        reader.append(readerTitle, readerBody);
+        topicsSection.after(reader);
 
-        const archive = document.createElement("section");
-        archive.className = "reading-width";
-
-        const heading = document.createElement("h2");
-        heading.textContent = "Previous discussions";
-        archive.append(heading);
-
-        for (const post of previous) {
-            archive.append(makeDiscussion(post, false));
+        function readButton(post, label) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "button button-outline";
+            button.textContent = label;
+            button.addEventListener("click", () => {
+                readerTitle.textContent = post.title;
+                readerBody.textContent = post.body;
+                reader.hidden = false;
+                readerTitle.focus();
+                reader.scrollIntoView({ block: "start" });
+            });
+            return button;
         }
 
-        featuredSection.after(archive);
+        const [featured, ...previous] = posts;
+        const title = document.createElement("h3");
+        title.textContent = featured.title;
+        const preview = document.createElement("p");
+        const text = featured.body.trim();
+        preview.textContent = text.length > 220
+            ? text.slice(0, 220).trimEnd() + "…"
+            : text;
+        featuredCard.replaceChildren(title, preview, readButton(featured, "Read more"));
+
+        for (const post of posts) {
+            const card = cards.get(topicKey(post.hotTopicCategory));
+            if (!card) continue;
+            card.querySelector("p.small")?.remove();
+            const row = document.createElement("p");
+            row.append(readButton(post, post.title));
+            card.append(row);
+        }
+
+        if (previous.length) {
+            const archive = document.createElement("section");
+            archive.className = "reading-width";
+            const heading = document.createElement("h2");
+            heading.textContent = "Previous discussions";
+            archive.append(heading);
+
+            for (const post of previous) {
+                const row = document.createElement("p");
+                row.append(readButton(post, post.title));
+                archive.append(row);
+            }
+
+            featuredSection.after(archive);
+        }
     } catch (error) {
         console.error("Hot Topics could not be loaded.", error);
     }
