@@ -630,7 +630,68 @@
     <a href="index.html">Return home ↑</a>
 
 </footer>
+<script>
+(async function loadHotTopics() {
+    const featuredHeading = [...document.querySelectorAll("main h2")]
+        .find(heading => heading.textContent.trim() === "Featured discussion.");
+    const featuredSection = featuredHeading?.closest("section");
+    const featuredCard = featuredSection?.querySelector("article.card");
 
+    if (!featuredCard) return;
+
+    function makeDiscussion(post, featured) {
+        const card = document.createElement(featured ? "article" : "details");
+        card.className = "card";
+
+        const title = document.createElement(featured ? "h3" : "summary");
+        title.textContent = post.title;
+
+        const body = document.createElement("p");
+        body.textContent = post.body;
+        body.style.whiteSpace = "pre-wrap";
+        body.style.overflowWrap = "anywhere";
+
+        card.append(title, body);
+        return card;
+    }
+
+    try {
+        const response = await fetch("./content/writing.json", {
+            cache: "no-cache"
+        });
+        if (!response.ok) throw new Error("Could not load discussions");
+
+        const writing = await response.json();
+        const posts = (writing.entries || []).filter(post =>
+            post?.section === "Hot Topics" &&
+            post.title?.trim() &&
+            post.body?.trim()
+        ).reverse();
+
+        if (posts.length === 0) return;
+
+        const [featured, ...previous] = posts;
+        featuredCard.replaceWith(makeDiscussion(featured, true));
+
+        if (previous.length === 0) return;
+
+        const archive = document.createElement("section");
+        archive.className = "reading-width";
+
+        const heading = document.createElement("h2");
+        heading.textContent = "Previous discussions";
+        archive.append(heading);
+
+        for (const post of previous) {
+            archive.append(makeDiscussion(post, false));
+        }
+
+        featuredSection.after(archive);
+    } catch (error) {
+        console.error("Hot Topics could not be loaded.", error);
+    }
+})();
+</script>
 </body>
 
 </html>
