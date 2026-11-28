@@ -40,6 +40,28 @@ content:
                 - Healing and Growth
                 - Relationships
                 - Everyday Life
+          - name: hotTopicCategory
+            label: Hot Topics category (optional)
+            type: string
           - name: body
             label: Your writing
+            type: text
+
+  - name: hot-topics-categories
+    label: Hot Topics categories
+    type: file
+    path: content/hot-topics-categories.json
+    format: json
+    fields:
+      - name: categories
+        label: Categories
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Topic name
+            type: string
+            required: true
+          - name: introduction
+            label: Topic introduction
             type: text
