@@ -1039,7 +1039,50 @@ if (window.location.hash) {
 }
 
 </script>
+<script>
+(async function loadPoetryFromCMS() {
+    try {
+        const response = await fetch("./content/writing.json", {
+            cache: "no-cache"
+        });
+        if (!response.ok) throw new Error("Could not load writing");
 
+        const data = await response.json();
+        const usedIds = new Set();
+
+        for (const post of data.entries || []) {
+            if (post?.section !== "Poetry" || !post.title?.trim()) continue;
+
+            const slug = post.title.trim().toLowerCase()
+                .replace(/[^\p{L}\p{N}]+/gu, "-")
+                .replace(/^-+|-+$/g, "");
+
+            const baseId = "piece-" + (slug || "untitled");
+            let id = baseId;
+            let suffix = 2;
+
+            while (usedIds.has(id)) {
+                id = `${baseId}-${suffix++}`;
+            }
+
+            usedIds.add(id);
+
+            writings.unshift({
+                id,
+                title: post.title,
+                type: "Poetry",
+                content: post.body || ""
+            });
+        }
+
+        renderLatest();
+        renderLibrary();
+        openWritingLink();
+    } catch (error) {
+        console.error("Poetry entries could not be loaded.", error);
+    }
+})();
+</script>
 </body>
 
 </html>
