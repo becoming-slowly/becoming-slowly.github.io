@@ -77,7 +77,43 @@
     </p>
 
 </section>
+<section id="published-journal" class="reading-width" hidden>
+    <h2>From my journal</h2>
+    <div id="published-entries"></div>
+</section>
 
+<script>
+(async function loadPublishedJournal() {
+    const section = document.getElementById("published-journal");
+    const list = document.getElementById("published-entries");
+
+    try {
+        const response = await fetch("./content/writing.json");
+        if (!response.ok) throw new Error("Could not load journal entries");
+
+        const writing = await response.json();
+        for (const post of writing.entries || []) {
+            if (post?.section !== "Journal" || !post.title) continue;
+
+            const article = document.createElement("article");
+            const heading = document.createElement("h3");
+            const body = document.createElement("p");
+
+            heading.textContent = post.title;
+            body.textContent = post.body || "";
+            body.style.whiteSpace = "pre-wrap";
+            body.style.overflowWrap = "anywhere";
+
+            article.append(heading, body);
+            list.append(article);
+        }
+
+        section.hidden = list.childElementCount === 0;
+    } catch (error) {
+        console.error("Journal entries could not be displayed.", error);
+    }
+})();
+</script>
 <section class="reading-width">
 
     <div class="eyebrow">
