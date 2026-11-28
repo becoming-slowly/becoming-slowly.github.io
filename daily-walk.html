@@ -451,6 +451,25 @@
 
 <script>
 (async function loadDailyWalkPosts() {
+    const topicHeadings = {
+        "Waiting Seasons": "In the waiting.",
+        "Identity": "Knowing my worth in Christ.",
+        "Surrender": "Not my will, but Yours.",
+        "Healing and Growth": "Becoming a little more like Him.",
+        "Relationships": "Guarding my heart.",
+        "Everyday Life": "Finding God in the ordinary."
+    };
+
+    const topicCards = new Map();
+    for (const heading of document.querySelectorAll("h2, h3, h4")) {
+        for (const [topic, text] of Object.entries(topicHeadings)) {
+            if (heading.textContent.trim() !== text) continue;
+
+            const card = heading.closest(".card, article") || heading.parentElement;
+            topicCards.set(topic, card);
+        }
+    }
+
     const section = document.getElementById("daily-walk-posts");
     const list = document.getElementById("daily-walk-entries");
 
@@ -465,16 +484,25 @@
             if (post?.section !== "Daily Walk" || !post.title) continue;
 
             const article = document.createElement("article");
-            const heading = document.createElement("h3");
+            const heading = document.createElement("h4");
             const body = document.createElement("p");
 
             heading.textContent = post.title;
             body.textContent = post.body || "";
             body.style.whiteSpace = "pre-wrap";
             body.style.overflowWrap = "anywhere";
-
             article.append(heading, body);
-            list.append(article);
+
+            const card = topicCards.get(post.topic);
+            if (card) {
+                const placeholder = [...card.querySelectorAll("p")].find(
+                    paragraph => paragraph.textContent.trim() === "Reflections coming soon."
+                );
+                placeholder?.remove();
+                card.append(article);
+            } else {
+                list.append(article);
+            }
         }
 
         section.hidden = list.childElementCount === 0;
