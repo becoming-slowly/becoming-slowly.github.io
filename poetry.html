@@ -1070,7 +1070,7 @@ if (window.location.hash) {
             writings.unshift({
                 id,
                 title: post.title,
-                type: "Poetry",
+                type: post.writingType || "Poetry",
                 content: post.body || ""
             });
         }
