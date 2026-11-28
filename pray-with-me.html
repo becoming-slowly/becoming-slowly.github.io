@@ -705,7 +705,51 @@
     <a href="index.html">Return home ↑</a>
 
 </footer>
+<script>
+(async function loadPrayerPosts() {
+    const heading = [...document.querySelectorAll("main h2")]
+        .find(item => item.textContent.trim() === "More teachings on prayer.");
+    const section = heading?.closest("section");
+    if (!section) return;
 
+    try {
+        const response = await fetch("./content/writing.json", {
+            cache: "no-cache"
+        });
+        if (!response.ok) throw new Error("Could not load prayer posts");
+
+        const writing = await response.json();
+        const posts = (writing.entries || []).filter(post =>
+            post?.section === "Pray With Me" &&
+            post.title?.trim() &&
+            post.body?.trim()
+        ).reverse();
+
+        if (!posts.length) return;
+
+        const collection = document.createElement("div");
+        collection.className = "reading-width";
+
+        for (const post of posts) {
+            const piece = document.createElement("details");
+            const title = document.createElement("summary");
+            const body = document.createElement("p");
+
+            title.textContent = post.title;
+            body.textContent = post.body;
+            body.style.whiteSpace = "pre-wrap";
+            body.style.overflowWrap = "anywhere";
+
+            piece.append(title, body);
+            collection.append(piece);
+        }
+
+        section.append(collection);
+    } catch (error) {
+        console.error("Prayer posts could not be loaded.", error);
+    }
+})();
+</script>
 </body>
 
 </html>
