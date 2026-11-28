@@ -974,7 +974,57 @@ if (window.location.hash) {
 }
 
 </script>
+<script>
+(async function loadReflectionsFromCMS() {
+    try {
+        const response = await fetch("./content/writing.json", {
+            cache: "no-cache"
+        });
+        if (!response.ok) throw new Error("Could not load reflections");
 
+        const writing = await response.json();
+        const usedIds = new Set(reflections.map(reflection => reflection.id));
+
+        for (const post of writing.entries || []) {
+            if (post?.section !== "Bible in Practice" ||
+                !post.title?.trim() || !post.body?.trim()) continue;
+
+            const title = post.title.trim();
+            const content = post.body.trim();
+            const slug = title.toLowerCase()
+                .replace(/[^\p{L}\p{N}]+/gu, "-")
+                .replace(/^-+|-+$/g, "");
+
+            const baseId = "reflection-" + (slug || "untitled");
+            let id = baseId;
+            let suffix = 2;
+
+            while (usedIds.has(id)) {
+                id = `${baseId}-${suffix++}`;
+            }
+            usedIds.add(id);
+
+            const preview = content.replace(/\s+/g, " ");
+            reflections.unshift({
+                id,
+                title,
+                date: "",
+                categories: [],
+                summary: preview.length > 180
+                    ? preview.slice(0, 180).trimEnd() + "…"
+                    : preview,
+                content
+            });
+        }
+
+        renderLatest();
+        renderReflections();
+        openReflectionLink();
+    } catch (error) {
+        console.error("Reflections could not be loaded.", error);
+    }
+})();
+</script>
 </body>
 
 </html>
