@@ -14,7 +14,74 @@
           content="An anonymous Christian journal about faith, healing, growth and walking with Jesus.">
 
     <link rel="stylesheet" href="style.css">
+<style>
+.love-letter {
+    --ink: #321d2a;
+    --ivory: #faf5f0;
+    --blush: #f3c7ce;
+    background: var(--ivory);
+    color: var(--ink);
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+}
 
+.love-letter-copy {
+    padding: clamp(28px, 6vw, 72px);
+}
+
+.love-letter h1 {
+    margin: 0;
+    color: var(--ink);
+    font: italic 400 clamp(4.25rem, 12vw, 8rem) / 0.9 Didot, Georgia, serif;
+    letter-spacing: -0.06em;
+}
+
+.love-letter h1::after {
+    content: "";
+    display: block;
+    width: min(9rem, 55%);
+    height: 12px;
+    margin-top: 10px;
+    border-top: 3px solid var(--blush);
+    border-radius: 50%;
+    transform: rotate(-5deg);
+}
+
+.love-letter p {
+    max-width: 29ch;
+    margin: 1rem 0 1.5rem;
+    font: 400 clamp(1.15rem, 3vw, 1.55rem) / 1.45 Georgia, serif;
+}
+
+.love-letter a {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 12px;
+    background: var(--blush);
+    color: var(--ink);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.love-letter a:hover {
+    background: #edb6c0;
+}
+
+.love-letter a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+}
+
+.love-letter img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 27rem;
+    object-fit: cover;
+    object-position: center;
+}
+</style>
 </head>
 
 <body>
@@ -70,7 +137,17 @@
 </nav>
 
 <main>
+<section class="love-letter">
+    <div class="love-letter-copy">
+        <h1>Dear<br>diary.</h1>
+        <p>An anonymous journal of a <em>girl walking</em> with God.</p>
+        <a href="journal.html">Read the journal</a>
+    </div>
 
+    <img src="love-letter.png"
+         alt="A pink flower resting on a blush envelope and handwritten letter"
+         width="1536" height="1024">
+</section>
 <section class="hero">
 
     <div class="eyebrow">
