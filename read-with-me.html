@@ -785,7 +785,52 @@ document.getElementById("clear-notes")
 });
 
 </script>
+<script>
+(async function loadReadingReflections() {
+    const heading = [...document.querySelectorAll("main h2")]
+        .find(item => item.textContent.trim() === "My reading reflections.");
+    const card = heading?.closest("section")?.querySelector(".card");
 
+    if (!card) return;
+
+    try {
+        const response = await fetch("./content/writing.json", {
+            cache: "no-cache"
+        });
+        if (!response.ok) throw new Error("Could not load reflections");
+
+        const writing = await response.json();
+        const posts = (writing.entries || []).filter(post =>
+            post?.section === "Read With Me" &&
+            post.title?.trim() &&
+            post.body?.trim()
+        ).reverse();
+
+        if (posts.length === 0) return;
+
+        const reflections = document.createDocumentFragment();
+
+        for (const post of posts) {
+            const piece = document.createElement("details");
+            const title = document.createElement("summary");
+            const body = document.createElement("p");
+
+            title.textContent = post.title;
+            body.textContent = post.body;
+            body.style.whiteSpace = "pre-wrap";
+            body.style.overflowWrap = "anywhere";
+
+            piece.append(title, body);
+            reflections.append(piece);
+        }
+
+        card.querySelector("p.small")?.remove();
+        card.append(reflections);
+    } catch (error) {
+        console.error("Reading reflections could not be loaded.", error);
+    }
+})();
+</script>
 </body>
 
 </html>
