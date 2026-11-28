@@ -444,7 +444,45 @@
     </div>
 
 </section>
+<section id="daily-walk-posts" class="reading-width" hidden>
+    <h2>From my daily walk</h2>
+    <div id="daily-walk-entries"></div>
+</section>
 
+<script>
+(async function loadDailyWalkPosts() {
+    const section = document.getElementById("daily-walk-posts");
+    const list = document.getElementById("daily-walk-entries");
+
+    try {
+        const response = await fetch("./content/writing.json", {
+            cache: "no-cache"
+        });
+        if (!response.ok) throw new Error("Could not load posts");
+
+        const writing = await response.json();
+        for (const post of writing.entries || []) {
+            if (post?.section !== "Daily Walk" || !post.title) continue;
+
+            const article = document.createElement("article");
+            const heading = document.createElement("h3");
+            const body = document.createElement("p");
+
+            heading.textContent = post.title;
+            body.textContent = post.body || "";
+            body.style.whiteSpace = "pre-wrap";
+            body.style.overflowWrap = "anywhere";
+
+            article.append(heading, body);
+            list.append(article);
+        }
+
+        section.hidden = list.childElementCount === 0;
+    } catch (error) {
+        console.error("Daily Walk posts could not be displayed.", error);
+    }
+})();
+</script>
 </main>
 
 <footer>
