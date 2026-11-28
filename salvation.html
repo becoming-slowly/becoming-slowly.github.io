@@ -351,6 +351,51 @@ document.getElementById("copy-prayer")
 });
 
 </script>
+<script>
+(async function loadSalvationPosts() {
+    try {
+        const response = await fetch("./content/writing.json", {
+            cache: "no-cache"
+        });
+        if (!response.ok) throw new Error("Could not load Salvation posts");
 
+        const writing = await response.json();
+        const posts = (writing.entries || []).filter(post =>
+            post?.section === "Salvation" &&
+            post.title?.trim() &&
+            post.body?.trim()
+        ).reverse();
+
+        if (!posts.length) return;
+
+        const section = document.createElement("section");
+        section.className = "reading-width";
+
+        const heading = document.createElement("h2");
+        heading.textContent = "More about knowing Jesus";
+        section.append(heading);
+
+        for (const post of posts) {
+            const article = document.createElement("article");
+            article.className = "card";
+
+            const title = document.createElement("h3");
+            title.textContent = post.title;
+
+            const body = document.createElement("p");
+            body.textContent = post.body;
+            body.style.whiteSpace = "pre-wrap";
+            body.style.overflowWrap = "anywhere";
+
+            article.append(title, body);
+            section.append(article);
+        }
+
+        document.querySelector("main").append(section);
+    } catch (error) {
+        console.error("Salvation posts could not be loaded.", error);
+    }
+})();
+</script>
 </body>
 </html>
