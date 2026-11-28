@@ -1202,7 +1202,52 @@ if (window.location.hash) {
 }
 
 </script>
+<script>
+(async function loadTestimoniesFromCMS() {
+    try {
+        const response = await fetch("./content/writing.json", {
+            cache: "no-cache"
+        });
+        if (!response.ok) throw new Error("Could not load testimonies");
 
+        const writing = await response.json();
+        const usedIds = new Set(testimonies.map(testimony => testimony.id));
+
+        for (const post of writing.entries || []) {
+            if (post?.section !== "Testimonies" ||
+                !post.title?.trim() || !post.body?.trim()) continue;
+
+            const slug = post.title.trim().toLowerCase()
+                .replace(/[^\p{L}\p{N}]+/gu, "-")
+                .replace(/^-+|-+$/g, "");
+
+            const baseId = "testimony-" + (slug || "untitled");
+            let id = baseId;
+            let suffix = 2;
+
+            while (usedIds.has(id)) {
+                id = `${baseId}-${suffix++}`;
+            }
+            usedIds.add(id);
+
+            testimonies.unshift({
+                id,
+                title: post.title.trim(),
+                categories: [],
+                story: post.body.trim()
+            });
+        }
+
+        renderTestimonies();
+
+        if (window.location.hash) {
+            openLinkedTestimony();
+        }
+    } catch (error) {
+        console.error("Testimonies could not be loaded.", error);
+    }
+})();
+</script>
 </body>
 
 </html>
