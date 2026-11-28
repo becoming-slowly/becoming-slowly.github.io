@@ -822,7 +822,70 @@ document.getElementById("clear-study")
 });
 
 </script>
+<script>
+(async function loadSundayTeachings() {
+    const sections = [...document.querySelectorAll("main section")];
+    const latest = sections.find(section =>
+        section.querySelector("h2")?.textContent.trim() === "Latest teaching."
+    );
+    const library = sections.find(section =>
+        section.querySelector("h2")?.textContent.trim() === "The teaching library."
+    );
+    const featuredCard = latest?.querySelector("article.card");
 
+    if (!featuredCard || !library) return;
+
+    function createTeaching(post) {
+        const teaching = document.createElement("details");
+        const title = document.createElement("summary");
+        const body = document.createElement("p");
+
+        title.textContent = post.title;
+        body.textContent = post.body;
+        body.style.whiteSpace = "pre-wrap";
+        body.style.overflowWrap = "anywhere";
+
+        teaching.append(title, body);
+        return teaching;
+    }
+
+    try {
+        const response = await fetch("./content/writing.json", {
+            cache: "no-cache"
+        });
+        if (!response.ok) throw new Error("Could not load teachings");
+
+        const writing = await response.json();
+        const posts = (writing.entries || []).filter(post =>
+            post?.section === "Sunday Teachings" &&
+            post.title?.trim() &&
+            post.body?.trim()
+        ).reverse();
+
+        if (!posts.length) return;
+
+        const [featured, ...earlier] = posts;
+        featuredCard.replaceChildren(createTeaching(featured));
+
+        if (earlier.length) {
+            const archive = document.createElement("div");
+            archive.className = "reading-width";
+
+            const heading = document.createElement("h3");
+            heading.textContent = "Previous teachings";
+            archive.append(heading);
+
+            for (const post of earlier) {
+                archive.append(createTeaching(post));
+            }
+
+            library.append(archive);
+        }
+    } catch (error) {
+        console.error("Sunday teachings could not be loaded.", error);
+    }
+})();
+</script>
 </body>
 
 </html>
