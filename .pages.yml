@@ -43,6 +43,17 @@ content:
           - name: hotTopicCategory
             label: Hot Topics category (optional)
             type: string
+          - name: writingType
+            label: Writing type (for the Poetry page)
+            type: select
+            options:
+              values:
+                - Poetry
+                - Letters to God
+                - Spoken Word
+                - Creative Writings
+                - Unfinished Thoughts
+                - Words of Worship
           - name: body
             label: Your writing
             type: text
