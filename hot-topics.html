@@ -2,19 +2,219 @@
 <html lang="en">
 
 <head>
-<script src="script.js" defer></script>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Hot Topics | Becoming Slowly</title>
 
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 
+    <style>
+        /* HOT TOPICS PAGE */
+
+        .hot-topics-page {
+            --topic-border: #ead4dc;
+            --topic-background: #fff;
+            --topic-soft: #fcf0f3;
+        }
+
+        .hot-intro {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .featured-discussion {
+            background: var(--topic-soft);
+            border: 1px solid var(--gold);
+            padding: 35px;
+            margin-top: 25px;
+        }
+
+        .featured-discussion h3 {
+            font-size: 27px;
+        }
+
+        .topic-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .topic-category {
+            background: var(--topic-background);
+            border: 1px solid var(--topic-border);
+            padding: 0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .topic-category > summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 23px 25px;
+            color: var(--brown);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .topic-category > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .topic-category > summary::after {
+            content: "+";
+            color: var(--rose);
+            font-size: 27px;
+            font-family: Arial, sans-serif;
+        }
+
+        .topic-category[open] > summary::after {
+            content: "−";
+        }
+
+        .topic-category > summary:hover {
+            background: var(--topic-soft);
+        }
+
+        .category-content {
+            padding: 0 25px 25px;
+        }
+
+        .category-introduction {
+            color: #795e69;
+            font-size: 15px;
+            margin-top: 0;
+        }
+
+        .subtopic-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .subtopic {
+            border: 1px solid var(--topic-border);
+            background: #fffafc;
+            padding: 0;
+            border-radius: 4px;
+        }
+
+        .subtopic > summary {
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 17px;
+            color: var(--rose);
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .subtopic > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .subtopic > summary::after {
+            content: "+";
+            font-family: Arial, sans-serif;
+            font-size: 22px;
+        }
+
+        .subtopic[open] > summary::after {
+            content: "−";
+        }
+
+        .subtopic-content {
+            padding: 5px 20px 22px;
+            border-top: 1px solid var(--topic-border);
+        }
+
+        .subtopic-introduction {
+            font-style: italic;
+            color: #795e69;
+        }
+
+        .discussion-body {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.9;
+        }
+
+        .discussion-scripture {
+            background: var(--blush);
+            border-left: 3px solid var(--gold);
+            padding: 18px 22px;
+            margin: 25px 0;
+            font-style: italic;
+        }
+
+        .discussion-scripture p {
+            margin: 5px 0;
+        }
+
+        .discussion-questions {
+            margin-top: 25px;
+        }
+
+        .discussion-questions li {
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .discussion-date {
+            font-size: 12px;
+            color: #795e69;
+            margin-top: 25px;
+        }
+
+        .no-discussions {
+            padding: 20px;
+            background: var(--topic-soft);
+            text-align: center;
+            font-style: italic;
+        }
+
+        .featured-label {
+            color: var(--rose);
+        }
+
+        .topic-loading {
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width: 600px) {
+
+            .featured-discussion {
+                padding: 23px;
+            }
+
+            .topic-category > summary {
+                font-size: 19px;
+                padding: 19px;
+            }
+
+            .category-content {
+                padding: 0 17px 20px;
+            }
+
+            .subtopic > summary {
+                font-size: 15px;
+            }
+
+        }
+
+    </style>
 </head>
 
-<body>
+<body class="hot-topics-page">
 
 <div class="top-banner">
     A little corner of the internet for Jesus ♡
@@ -57,561 +257,402 @@
 
 <main>
 
-<section class="hero">
+    <!-- INTRODUCTION -->
 
-    <div class="eyebrow">
-        The conversation room
-    </div>
-
-    <h1>Hot topics.</h1>
-
-    <div class="gold-line"></div>
-
-    <p class="subtitle">
-        Real conversations. Biblical perspectives.
-        A little room for uncomfortable questions.
-    </p>
-
-    <p>
-        Let's talk about the things we don't
-        always talk about.
-    </p>
-
-</section>
-
-<section class="reading-width">
-
-    <div class="eyebrow">
-        Before we get into it
-    </div>
-
-    <h2>Girllll, let's talk.</h2>
-
-    <p>
-        There are so many conversations happening
-        in the world around us. From relationships
-        and social media to identity, success,
-        beauty standards and modern culture.
-    </p>
-
-    <p>
-        But what does it mean to navigate
-        these things as someone who follows Christ?
-    </p>
-
-    <p>
-        Sometimes, we have questions that we
-        are afraid to ask. Sometimes, we struggle
-        to understand how biblical principles
-        apply to the world we live in today.
-    </p>
-
-    <p>
-        This is a space to explore those questions
-        honestly, thoughtfully and with love.
-    </p>
-
-    <p>
-        The intention isn't to condemn people
-        or pretend that we have all the answers.
-        It's to examine our perspectives,
-        challenge our thinking and continually
-        return to the Word of God.
-    </p>
-
-    <p>
-        We can disagree respectfully.
-        We can ask difficult questions.
-        We can learn from one another.
-    </p>
-
-    <p>
-        And above all, we can do it with love.
-    </p>
-
-    <p class="signature">
-        With love,<br>
-        A girl becoming slowly. ♡
-    </p>
-
-</section>
-
-<section>
-
-    <div class="scripture">
+    <section class="hero">
 
         <div class="eyebrow">
-            The foundation of our conversations
+            The conversation room
         </div>
 
-        <h2>
-            “But speaking the truth in love.”
-        </h2>
-
-        <p>Ephesians 4:15 — KJV</p>
-
-    </div>
-
-</section>
-
-<section>
-
-    <div class="center">
-
-        <div class="eyebrow">
-            The conversation of the moment
-        </div>
-
-        <h2>Featured discussion.</h2>
+        <h1>Hot topics.</h1>
 
         <div class="gold-line"></div>
-
-    </div>
-
-    <article class="card">
-
-        <div class="eyebrow">
-            Featured topic · Coming soon
-        </div>
-
-        <h2>
-            Are we becoming more like Christ,
-            or more like the culture around us?
-        </h2>
 
         <p class="subtitle">
-            Exploring the influence of modern
-            culture on our identity and faith.
+            Real conversations. Biblical perspectives.
+            A little room for uncomfortable questions.
         </p>
 
         <p>
-            How do we recognise when our desires,
-            expectations and perspectives are being
-            shaped more by society than by scripture?
+            Let's talk about the things we don't
+            always talk about.
         </p>
 
-        <p>
-            And how can we engage with the world
-            around us without losing sight of
-            who God has called us to be?
-        </p>
+    </section>
 
-        <p class="small">
-            Full discussion coming soon ♡
-        </p>
 
-    </article>
+    <!-- BEFORE WE GET INTO IT -->
 
-</section>
-
-<section>
-
-    <div class="center">
+    <section class="reading-width hot-intro">
 
         <div class="eyebrow">
-            Nothing is too awkward to explore
+            Before we get into it
         </div>
 
-        <h2>Let's get into it.</h2>
-
-        <div class="gold-line"></div>
-
-    </div>
-
-    <div class="grid">
-
-        <article class="card">
-
-            <div class="eyebrow">
-                01 · Relationships
-            </div>
-
-            <h3>Dating, courtship and singleness.</h3>
-
-            <p>
-                Exploring modern dating culture,
-                biblical relationships, emotional
-                attachment, boundaries and
-                learning to wait well.
-            </p>
-
-            <p class="small">
-                Discussions coming soon.
-            </p>
-
-        </article>
-
-        <article class="card">
-
-            <div class="eyebrow">
-                02 · Social media
-            </div>
-
-            <h3>Comparison and the need to be seen.</h3>
-
-            <p>
-                How social media influences
-                our self-worth, expectations,
-                desires and understanding
-                of what a successful life looks like.
-            </p>
-
-            <p class="small">
-                Discussions coming soon.
-            </p>
-
-        </article>
-
-        <article class="card">
-
-            <div class="eyebrow">
-                03 · Identity
-            </div>
-
-            <h3>Who am I outside of validation?</h3>
-
-            <p>
-                Exploring identity, confidence,
-                beauty standards and the difference
-                between finding our worth in Christ
-                and seeking approval from others.
-            </p>
-
-            <p class="small">
-                Discussions coming soon.
-            </p>
-
-        </article>
-
-        <article class="card">
-
-            <div class="eyebrow">
-                04 · Modern culture
-            </div>
-
-            <h3>Christianity in today's society.</h3>
-
-            <p>
-                Examining popular trends,
-                entertainment, lifestyle choices
-                and societal expectations
-                through a biblical perspective.
-            </p>
-
-            <p class="small">
-                Discussions coming soon.
-            </p>
-
-        </article>
-
-        <article class="card">
-
-            <div class="eyebrow">
-                05 · Ambition and success
-            </div>
-
-            <h3>What does success actually mean?</h3>
-
-            <p>
-                Exploring money, careers,
-                education, ambition and the
-                pressure to achieve certain
-                milestones by a certain age.
-            </p>
-
-            <p class="small">
-                Discussions coming soon.
-            </p>
-
-        </article>
-
-        <article class="card">
-
-            <div class="eyebrow">
-                06 · Emotional wellbeing
-            </div>
-
-            <h3>Faith, feelings and mental health.</h3>
-
-            <p>
-                Honest conversations about
-                emotional struggles, seeking support,
-                spiritual growth and navigating
-                difficult seasons with God.
-            </p>
-
-            <p class="small">
-                Discussions coming soon.
-            </p>
-
-        </article>
-
-        <article class="card">
-
-            <div class="eyebrow">
-                07 · Church culture
-            </div>
-
-            <h3>Religion or relationship?</h3>
-
-            <p>
-                Exploring church experiences,
-                religious expectations,
-                spiritual maturity and developing
-                a genuine relationship with Jesus.
-            </p>
-
-            <p class="small">
-                Discussions coming soon.
-            </p>
-
-        </article>
-
-        <article class="card">
-
-            <div class="eyebrow">
-                08 · Difficult conversations
-            </div>
-
-            <h3>The questions we're afraid to ask.</h3>
-
-            <p>
-                Making room for honest questions
-                about faith, doubt, conviction,
-                temptation and the things
-                we don't always understand.
-            </p>
-
-            <p class="small">
-                Discussions coming soon.
-            </p>
-
-        </article>
-
-    </div>
-
-</section>
-
-<section class="reading-width">
-
-    <div class="journal-box">
-
-        <div class="eyebrow">
-            Our community
-        </div>
-
-        <h2>The conversation room.</h2>
+        <h2>Girllll, let's talk.</h2>
 
         <p>
-            I would love for this space to
-            eventually become somewhere we can
-            share our perspectives, ask questions
-            and learn from one another.
+            There are so many conversations happening
+            in the world around us. From relationships
+            and social media to identity, success,
+            beauty standards and modern culture.
         </p>
 
         <p>
-            You don't have to agree with everything
-            to be part of a respectful conversation.
+            But what does it mean to navigate
+            these things as someone who follows Christ?
         </p>
 
         <p>
-            Community discussions are not yet open.
+            Sometimes, we have questions that we
+            are afraid to ask. Sometimes, we struggle
+            to understand how biblical principles
+            apply to the world we live in today.
+        </p>
+
+        <p>
+            This is a space to explore those questions
+            honestly, thoughtfully and with love.
+        </p>
+
+        <p>
+            The intention isn't to condemn people
+            or pretend that we have all the answers.
+            It's to examine our perspectives,
+            challenge our thinking and continually
+            return to the Word of God.
+        </p>
+
+        <p>
+            We can disagree respectfully.
+            We can ask difficult questions.
+            We can learn from one another.
+        </p>
+
+        <p>
+            And above all, we can do it with love.
         </p>
 
         <p class="signature">
-            More coming soon. ♡
+            With love,<br>
+            A girl becoming slowly. ♡
         </p>
 
-    </div>
+    </section>
 
-</section>
 
-<section class="reading-width">
+    <!-- FOUNDATION -->
 
-    <div class="eyebrow">
-        A few boundaries
-    </div>
+    <section>
 
-    <h2>Let's keep this space edifying.</h2>
+        <div class="scripture">
 
-    <div class="gold-line"></div>
+            <div class="eyebrow">
+                The foundation of our conversations
+            </div>
 
-    <details>
+            <h2>
+                “But speaking the truth in love.”
+            </h2>
 
-        <summary>Speak the truth in love.</summary>
+            <p>Ephesians 4:15 — KJV</p>
 
-        <p>
-            We can express different perspectives
-            without insulting, humiliating
-            or condemning one another.
-        </p>
-
-    </details>
-
-    <details>
-
-        <summary>Challenge ideas, not people.</summary>
-
-        <p>
-            Disagreement is welcome.
-            Personal attacks, harassment
-            and disrespect are not.
-        </p>
-
-    </details>
-
-    <details>
-
-        <summary>Protect your privacy.</summary>
-
-        <p>
-            Please avoid sharing identifying
-            information about yourself or others.
-            You can be vulnerable while still
-            maintaining healthy boundaries.
-        </p>
-
-    </details>
-
-    <details>
-
-        <summary>Remain open to learning.</summary>
-
-        <p>
-            None of us knows everything.
-            Approach conversations with humility,
-            patience and a willingness to learn.
-        </p>
-
-    </details>
-
-    <details>
-
-        <summary>Keep scripture in context.</summary>
-
-        <p>
-            Where possible, consider the wider
-            context of biblical passages rather
-            than using isolated verses to
-            dismiss someone's experiences.
-        </p>
-
-    </details>
-
-    <details>
-
-        <summary>Respect personal boundaries.</summary>
-
-        <p>
-            Nobody is required to disclose
-            their testimony, trauma or private
-            experiences to participate
-            in a conversation.
-        </p>
-
-    </details>
-
-    <details>
-
-        <summary>Community moderation.</summary>
-
-        <p>
-            When community discussions open,
-            contributions may be moderated
-            to maintain a respectful and
-            edifying environment.
-        </p>
-
-    </details>
-
-</section>
-
-<section>
-
-    <div class="scripture">
-
-        <div class="eyebrow">
-            A reminder before we speak
         </div>
 
-        <h2>
-            “Let every man be swift to hear,
-            slow to speak, slow to wrath.”
-        </h2>
+    </section>
 
-        <p>James 1:19 — KJV</p>
 
-    </div>
+    <!-- FEATURED DISCUSSION -->
 
-</section>
+    <section>
 
-<section class="reading-width">
+        <div class="center">
 
-    <div class="center">
+            <div class="eyebrow">
+                The conversation of the moment
+            </div>
 
-        <div class="eyebrow">
-            Something to remember
+            <h2>Featured discussion.</h2>
+
+            <div class="gold-line"></div>
+
         </div>
 
-        <h2>Conviction without condemnation.</h2>
+        <article class="featured-discussion" id="featured-discussion">
+
+            <div class="eyebrow featured-label">
+                Featured topic
+            </div>
+
+            <div id="featured-content">
+
+                <h3>
+                    Conversations coming soon.
+                </h3>
+
+                <p>
+                    New discussions will appear here
+                    as they are published.
+                </p>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- TOPIC CATEGORIES -->
+
+    <section>
+
+        <div class="center">
+
+            <div class="eyebrow">
+                Nothing is too awkward to explore
+            </div>
+
+            <h2>Let's get into it.</h2>
+
+            <div class="gold-line"></div>
+
+            <p>
+                Explore a topic, open a discussion
+                and take your time with it.
+            </p>
+
+            <p class="small">
+                Select a category to discover its discussions.
+            </p>
+
+        </div>
+
+        <div class="reading-width" id="topic-container">
+
+            <p class="topic-loading">
+                Loading conversations...
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- COMMUNITY -->
+
+    <section class="reading-width">
+
+        <div class="journal-box">
+
+            <div class="eyebrow">
+                Our community
+            </div>
+
+            <h2>The conversation room.</h2>
+
+            <p>
+                I would love for this space to
+                eventually become somewhere we can
+                share our perspectives, ask questions
+                and learn from one another.
+            </p>
+
+            <p>
+                You don't have to agree with everything
+                to be part of a respectful conversation.
+            </p>
+
+            <p>
+                Community discussions are not yet open.
+            </p>
+
+            <p class="signature">
+                More coming soon. ♡
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- COMMUNITY GUIDELINES -->
+
+    <section class="reading-width">
+
+        <div class="eyebrow">
+            A few boundaries
+        </div>
+
+        <h2>Let's keep this space edifying.</h2>
 
         <div class="gold-line"></div>
 
-        <p>
-            We can stand firmly in our faith
-            while remaining compassionate
-            towards the people around us.
-        </p>
+        <details>
+            <summary>Speak the truth in love.</summary>
+            <p>
+                We can express different perspectives
+                without insulting, humiliating
+                or condemning one another.
+            </p>
+        </details>
 
-        <p>
-            We can speak about truth without
-            forgetting grace.
-        </p>
+        <details>
+            <summary>Challenge ideas, not people.</summary>
+            <p>
+                Disagreement is welcome.
+                Personal attacks, harassment
+                and disrespect are not.
+            </p>
+        </details>
 
-        <p>
-            And we can acknowledge that we,
-            too, are continually learning,
-            growing and being transformed.
-        </p>
+        <details>
+            <summary>Protect your privacy.</summary>
+            <p>
+                Please avoid sharing identifying
+                information about yourself or others.
+                You can be vulnerable while still
+                maintaining healthy boundaries.
+            </p>
+        </details>
 
-        <p class="signature">
-            We're all becoming slowly. ♡
-        </p>
+        <details>
+            <summary>Remain open to learning.</summary>
+            <p>
+                None of us knows everything.
+                Approach conversations with humility,
+                patience and a willingness to learn.
+            </p>
+        </details>
 
-    </div>
+        <details>
+            <summary>Keep scripture in context.</summary>
+            <p>
+                Where possible, consider the wider
+                context of biblical passages rather
+                than using isolated verses to
+                dismiss someone's experiences.
+            </p>
+        </details>
 
-</section>
+        <details>
+            <summary>Respect personal boundaries.</summary>
+            <p>
+                Nobody is required to disclose
+                their testimony, trauma or private
+                experiences to participate
+                in a conversation.
+            </p>
+        </details>
 
-<section>
+        <details>
+            <summary>Community moderation.</summary>
+            <p>
+                When community discussions open,
+                contributions may be moderated
+                to maintain a respectful and
+                edifying environment.
+            </p>
+        </details>
 
-    <div class="prayer-box center">
+    </section>
 
-        <div class="eyebrow">
-            Beyond the conversation
+
+    <!-- SCRIPTURE -->
+
+    <section>
+
+        <div class="scripture">
+
+            <div class="eyebrow">
+                A reminder before we speak
+            </div>
+
+            <h2>
+                “Let every man be swift to hear,
+                slow to speak, slow to wrath.”
+            </h2>
+
+            <p>James 1:19 — KJV</p>
+
         </div>
 
-        <h2>Let's take it back to scripture.</h2>
+    </section>
 
-        <p>
-            Because these conversations aren't
-            just about what we think, but about
-            learning how to live out our faith.
-        </p>
 
-        <a class="button" href="bible-in-practice.html">
-            Faith in practice →
-        </a>
+    <!-- CLOSING MESSAGE -->
 
-        <a class="button button-outline"
-           href="sunday-teachings.html">
-            Explore biblical teachings
-        </a>
+    <section class="reading-width">
 
-    </div>
+        <div class="center">
 
-</section>
+            <div class="eyebrow">
+                Something to remember
+            </div>
+
+            <h2>Conviction without condemnation.</h2>
+
+            <div class="gold-line"></div>
+
+            <p>
+                We can stand firmly in our faith
+                while remaining compassionate
+                towards the people around us.
+            </p>
+
+            <p>
+                We can speak about truth without
+                forgetting grace.
+            </p>
+
+            <p>
+                And we can acknowledge that we,
+                too, are continually learning,
+                growing and being transformed.
+            </p>
+
+            <p class="signature">
+                We're all becoming slowly. ♡
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- LINKS -->
+
+    <section>
+
+        <div class="prayer-box center">
+
+            <div class="eyebrow">
+                Beyond the conversation
+            </div>
+
+            <h2>Let's take it back to scripture.</h2>
+
+            <p>
+                Because these conversations aren't
+                just about what we think, but about
+                learning how to live out our faith.
+            </p>
+
+            <a class="button" href="bible-in-practice.html">
+                Faith in practice →
+            </a>
+
+            <a class="button button-outline"
+               href="sunday-teachings.html">
+                Explore biblical teachings
+            </a>
+
+        </div>
+
+    </section>
 
 </main>
+
 
 <footer>
 
@@ -630,145 +671,398 @@
     <a href="index.html">Return home ↑</a>
 
 </footer>
+
+
+<!-- LOAD HOT TOPICS CONTENT -->
+
 <script>
+
 (async function loadHotTopics() {
-    const headings = [...document.querySelectorAll("main h2")];
-    const featuredSection = headings
-        .find(heading => heading.textContent.trim() === "Featured discussion.")
-        ?.closest("section");
-    const topicsSection = headings
-        .find(heading => heading.textContent.trim() === "Let's get into it.")
-        ?.closest("section");
-    const featuredCard = featuredSection?.querySelector("article.card");
-    const grid = topicsSection?.querySelector(".grid");
 
-    if (!featuredCard || !grid) return;
+    const container = document.getElementById("topic-container");
+    const featuredContent = document.getElementById("featured-content");
 
-    const topicKey = name => (name || "").trim().toLowerCase();
+    function createElement(tag, className, text) {
 
-    async function readJson(path, allowMissing = false) {
-        const response = await fetch(path, { cache: "no-cache" });
-        if (allowMissing && response.status === 404) return {};
-        if (!response.ok) throw new Error(`Could not load ${path}`);
-        return response.json();
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        if (text !== undefined) {
+            element.textContent = text;
+        }
+
+        return element;
+
     }
+
+    function formatDate(date) {
+
+        if (!date) return "";
+
+        const parsed = new Date(date + "T00:00:00");
+
+        if (Number.isNaN(parsed.getTime())) return "";
+
+        return parsed.toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+
+    }
+
+    function createDiscussion(subtopic) {
+
+        const details = createElement("details", "subtopic");
+
+        const summary = createElement(
+            "summary",
+            "",
+            subtopic.title
+        );
+
+        details.appendChild(summary);
+
+        const content = createElement(
+            "div",
+            "subtopic-content"
+        );
+
+        if (subtopic.introduction) {
+
+            content.appendChild(
+                createElement(
+                    "p",
+                    "subtopic-introduction",
+                    subtopic.introduction
+                )
+            );
+
+        }
+
+        if (subtopic.body) {
+
+            content.appendChild(
+                createElement(
+                    "div",
+                    "discussion-body",
+                    subtopic.body
+                )
+            );
+
+        }
+
+        if (subtopic.scripture) {
+
+            const scripture = createElement(
+                "div",
+                "discussion-scripture"
+            );
+
+            scripture.appendChild(
+                createElement(
+                    "p",
+                    "",
+                    subtopic.scripture
+                )
+            );
+
+            content.appendChild(scripture);
+
+        }
+
+        if (
+            Array.isArray(subtopic.questions) &&
+            subtopic.questions.length > 0
+        ) {
+
+            const questions = createElement(
+                "div",
+                "discussion-questions"
+            );
+
+            questions.appendChild(
+                createElement(
+                    "h3",
+                    "",
+                    "Let's reflect."
+                )
+            );
+
+            const list = document.createElement("ol");
+
+            subtopic.questions.forEach(function(question) {
+
+                if (!question.trim()) return;
+
+                list.appendChild(
+                    createElement("li", "", question)
+                );
+
+            });
+
+            questions.appendChild(list);
+
+            content.appendChild(questions);
+
+        }
+
+        if (subtopic.publicationDate) {
+
+            content.appendChild(
+                createElement(
+                    "p",
+                    "discussion-date",
+                    "Published " + formatDate(subtopic.publicationDate)
+                )
+            );
+
+        }
+
+        details.appendChild(content);
+
+        return details;
+
+    }
+
 
     try {
-        const [writing, topicSettings] = await Promise.all([
-            readJson("./content/writing.json"),
-            readJson("./content/hot-topics-categories.json", true)
-        ]);
 
-        const cards = new Map();
-        for (const card of grid.querySelectorAll("article.card")) {
-            const label = card.querySelector(".eyebrow");
-            const name = label?.textContent.trim().replace(/^\d+\s*·\s*/, "");
-            if (name) cards.set(topicKey(name), card);
+        const response = await fetch(
+            "./content/hot-topics.json",
+            { cache: "no-cache" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not load Hot Topics content.");
         }
 
-        for (const topic of topicSettings.categories || []) {
-            const name = topic?.title?.trim();
-            if (!name) continue;
+        const data = await response.json();
 
-            const key = topicKey(name);
-            let card = cards.get(key);
+        const categories = data.categories || [];
 
-            if (!card) {
-                card = document.createElement("article");
-                card.className = "card";
-                const title = document.createElement("h3");
-                title.textContent = name;
-                const placeholder = document.createElement("p");
-                placeholder.className = "small";
-                placeholder.textContent = "Discussions coming soon.";
-                card.append(title, placeholder);
-                grid.append(card);
-                cards.set(key, card);
+        container.replaceChildren();
+
+        const publishedDiscussions = [];
+
+        categories.forEach(function(category) {
+
+            const categoryDetails = createElement(
+                "details",
+                "topic-category"
+            );
+
+            const categorySummary = createElement(
+                "summary",
+                "",
+                category.title
+            );
+
+            categoryDetails.appendChild(categorySummary);
+
+            const categoryContent = createElement(
+                "div",
+                "category-content"
+            );
+
+            if (category.introduction) {
+
+                categoryContent.appendChild(
+                    createElement(
+                        "p",
+                        "category-introduction",
+                        category.introduction
+                    )
+                );
+
             }
 
-            if (topic.introduction?.trim()) {
-                const placeholder = card.querySelector("p.small");
-                const intro = card.querySelector("p:not(.small)") ||
-                    document.createElement("p");
-                intro.textContent = topic.introduction;
-                if (!intro.parentElement) card.insertBefore(intro, placeholder);
-            }
-        }
+            const subtopicList = createElement(
+                "div",
+                "subtopic-list"
+            );
 
-        const posts = (writing.entries || []).filter(post =>
-            post?.section === "Hot Topics" &&
-            post.title?.trim() &&
-            post.body?.trim()
-        ).reverse();
+            const subtopics = category.subtopics || [];
 
-        if (!posts.length) return;
+            const visibleSubtopics = subtopics.filter(
+                function(subtopic) {
+                    return subtopic.published === true &&
+                           subtopic.title &&
+                           subtopic.body;
+                }
+            );
 
-        const reader = document.createElement("section");
-        reader.className = "reading-width";
-        reader.hidden = true;
+            visibleSubtopics.forEach(function(subtopic) {
 
-        const readerTitle = document.createElement("h2");
-        readerTitle.tabIndex = -1;
-        const readerBody = document.createElement("p");
-        readerBody.style.whiteSpace = "pre-wrap";
-        readerBody.style.overflowWrap = "anywhere";
-        reader.append(readerTitle, readerBody);
-        topicsSection.after(reader);
+                const discussion = createDiscussion(subtopic);
 
-        function readButton(post, label) {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "button button-outline";
-            button.textContent = label;
-            button.addEventListener("click", () => {
-                readerTitle.textContent = post.title;
-                readerBody.textContent = post.body;
-                reader.hidden = false;
-                readerTitle.focus();
-                reader.scrollIntoView({ block: "start" });
+                subtopicList.appendChild(discussion);
+
+                publishedDiscussions.push({
+                    category: category.title,
+                    data: subtopic
+                });
+
             });
-            return button;
-        }
 
-        const [featured, ...previous] = posts;
-        const title = document.createElement("h3");
-        title.textContent = featured.title;
-        const preview = document.createElement("p");
-        const text = featured.body.trim();
-        preview.textContent = text.length > 220
-            ? text.slice(0, 220).trimEnd() + "…"
-            : text;
-        featuredCard.replaceChildren(title, preview, readButton(featured, "Read more"));
+            if (visibleSubtopics.length === 0) {
 
-        for (const post of posts) {
-            const card = cards.get(topicKey(post.hotTopicCategory));
-            if (!card) continue;
-            card.querySelector("p.small")?.remove();
-            const row = document.createElement("p");
-            row.append(readButton(post, post.title));
-            card.append(row);
-        }
+                subtopicList.appendChild(
+                    createElement(
+                        "p",
+                        "no-discussions",
+                        "New conversations coming soon. ♡"
+                    )
+                );
 
-        if (previous.length) {
-            const archive = document.createElement("section");
-            archive.className = "reading-width";
-            const heading = document.createElement("h2");
-            heading.textContent = "Previous discussions";
-            archive.append(heading);
-
-            for (const post of previous) {
-                const row = document.createElement("p");
-                row.append(readButton(post, post.title));
-                archive.append(row);
             }
 
-            featuredSection.after(archive);
-        }
-    } catch (error) {
-        console.error("Hot Topics could not be loaded.", error);
-    }
-})();
-</script>
-</body>
+            categoryContent.appendChild(subtopicList);
 
+            categoryDetails.appendChild(categoryContent);
+
+            container.appendChild(categoryDetails);
+
+        });
+
+
+        if (categories.length === 0) {
+
+            container.appendChild(
+                createElement(
+                    "p",
+                    "no-discussions",
+                    "New conversations coming soon. ♡"
+                )
+            );
+
+        }
+
+
+        // FEATURED DISCUSSION
+
+        let featured = publishedDiscussions.find(
+            function(item) {
+                return item.data.featured === true;
+            }
+        );
+
+        if (!featured && publishedDiscussions.length > 0) {
+
+            featured = publishedDiscussions[
+                publishedDiscussions.length - 1
+            ];
+
+        }
+
+        if (featured) {
+
+            featuredContent.replaceChildren();
+
+            featuredContent.appendChild(
+                createElement(
+                    "p",
+                    "small",
+                    featured.category
+                )
+            );
+
+            featuredContent.appendChild(
+                createElement(
+                    "h3",
+                    "",
+                    featured.data.title
+                )
+            );
+
+            if (featured.data.introduction) {
+
+                featuredContent.appendChild(
+                    createElement(
+                        "p",
+                        "subtitle",
+                        featured.data.introduction
+                    )
+                );
+
+            }
+
+            const preview = featured.data.body.substring(0, 240);
+
+            featuredContent.appendChild(
+                createElement(
+                    "p",
+                    "",
+                    preview + (
+                        featured.data.body.length > 240
+                        ? "…"
+                        : ""
+                    )
+                )
+            );
+
+            const button = createElement(
+                "a",
+                "button",
+                "Explore this discussion"
+            );
+
+            button.href = "#topic-container";
+
+            button.addEventListener("click", function() {
+
+                const matchingCategory = [...container.children].find(
+                    function(categoryElement) {
+                        return categoryElement.querySelector("summary")
+                            ?.textContent === featured.category;
+                    }
+                );
+
+                if (matchingCategory) {
+
+                    matchingCategory.open = true;
+
+                    const matchingSubtopic = [
+                        ...matchingCategory.querySelectorAll(".subtopic")
+                    ].find(function(item) {
+
+                        return item.querySelector("summary")
+                            ?.textContent === featured.data.title;
+
+                    });
+
+                    if (matchingSubtopic) {
+                        matchingSubtopic.open = true;
+                    }
+
+                }
+
+            });
+
+            featuredContent.appendChild(button);
+
+        }
+
+    } catch (error) {
+
+        console.error("Hot Topics error:", error);
+
+        container.replaceChildren(
+            createElement(
+                "p",
+                "no-discussions",
+                "We couldn't load the discussions just now. Please try again later."
+            )
+        );
+
+    }
+
+})();
+
+</script>
+
+</body>
 </html>
