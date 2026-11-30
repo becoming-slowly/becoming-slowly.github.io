@@ -14,6 +14,7 @@ content:
             label: Title
             type: string
             required: true
+
           - name: section
             label: Section
             type: select
@@ -23,12 +24,12 @@ content:
                 - Poetry
                 - Daily Walk
                 - Bible in Practice
-                - Hot Topics
                 - Pray With Me
                 - Read With Me
                 - Salvation
                 - Sunday Teachings
                 - Testimonies
+
           - name: topic
             label: Daily Walk topic (optional)
             type: select
@@ -40,11 +41,13 @@ content:
                 - Healing and Growth
                 - Relationships
                 - Everyday Life
+
           - name: hotTopicCategory
-            label: Hot Topics category (optional)
+            label: Hot Topics category (legacy)
             type: string
+
           - name: writingType
-            label: Writing type (for the Poetry page)
+            label: Writing type
             type: select
             options:
               values:
@@ -54,25 +57,66 @@ content:
                 - Creative Writings
                 - Unfinished Thoughts
                 - Words of Worship
+
           - name: body
             label: Your writing
             type: text
 
-  - name: hot-topics-categories
-    label: Hot Topics categories
+  - name: hot-topics
+    label: Hot Topics
     type: file
-    path: content/hot-topics-categories.json
+    path: content/hot-topics.json
     format: json
     fields:
       - name: categories
-        label: Categories
+        label: Topic categories
         type: object
         list: true
         fields:
           - name: title
-            label: Topic name
+            label: Category name
             type: string
             required: true
+
           - name: introduction
-            label: Topic introduction
+            label: Category introduction
             type: text
+
+          - name: subtopics
+            label: Subtopics
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Subtopic title
+                type: string
+                required: true
+
+              - name: introduction
+                label: Short introduction
+                type: text
+
+              - name: body
+                label: Full discussion
+                type: text
+
+              - name: scripture
+                label: Bible verse or reference
+                type: string
+
+              - name: questions
+                label: Discussion questions
+                type: string
+                list: true
+
+              - name: publicationDate
+                label: Publication date
+                type: date
+
+              - name: published
+                label: Published
+                type: boolean
+
+              - name: featured
+                label: Feature this discussion
+                type: boolean
